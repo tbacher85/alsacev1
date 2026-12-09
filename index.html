@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Ìm Dìrfel — Un soir en Alsace</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#0e0c14;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#f4efe6;touch-action:none;user-select:none;-webkit-user-select:none}
-#c{width:100vw;height:100vh;object-fit:fill;image-rendering:auto;display:block}
-#dith{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px)}
+#c{width:100vw;height:100vh;object-fit:fill;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+#dith{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px)}
 #top{position:fixed;top:0;left:0;right:0;padding:8px 12px 18px;background:linear-gradient(#120e18d8,#120e1800);font-size:12px;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 #place{font:700 18px Georgia,serif;color:#ffd98e;letter-spacing:.03em}
 #sub{color:#dfd3c0;font-size:12px;margin-top:2px}
@@ -51,6 +51,21 @@ html,body{margin:0;height:100%;background:#0e0c14;overflow:hidden;font-family:"T
 #startBtn{margin-top:10px;padding:11px 28px;border-radius:24px;border:1px solid #ffd484;background:#7a4b20;color:#fff9ed;font-size:16px;font-weight:600;cursor:pointer;letter-spacing:.04em}
 #startBtn:hover{background:#945b27}
 #fade{position:fixed;inset:0;background:#09070d;opacity:0;pointer-events:none;transition:opacity .35s;z-index:25}
+html,body{height:100dvh}
+#vn,#ph,#ov{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#toast{position:fixed;top:74px;left:50%;transform:translateX(-50%);background:#2d2238ee;border:1px solid #d9a45b;color:#ffe6b3;padding:6px 14px;border-radius:16px;font-size:13px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:19;white-space:nowrap}
+@media (max-width:700px){
+ #top{padding:6px 8px 14px;gap:6px}#place{font-size:14px}#sub{display:none}
+ .hud-pill{font-size:10px;padding:4px 8px}
+ #vn{left:1.5%;right:1.5%;bottom:calc(1% + env(safe-area-inset-bottom));padding:10px;font-size:14px;max-height:62vh}
+ #als{font-size:15px}#pt{width:56px;height:56px}#vn .ch-btn{padding:11px}
+ #ph{left:2%;right:2%;width:auto;top:54px;max-height:78vh}
+ #btns{right:8px;bottom:calc(10px + env(safe-area-inset-bottom));flex-direction:column}
+ #btns button{width:52px;height:52px}
+ #tip{bottom:36%;font-size:13px;max-width:92vw;white-space:normal;text-align:center}
+ #ov h1{font-size:26px}.pill{min-width:90px}
+}
+@media (pointer:coarse){#bE{background:#6b4420cc!important;width:60px!important;height:60px!important;font-weight:700}}
 </style>
 </head>
 <body>
@@ -69,7 +84,7 @@ html,body{margin:0;height:100%;background:#0e0c14;overflow:hidden;font-family:"T
   </div>
 </div>
 
-<div id="mono"></div>
+<div id="mono"></div><div id="toast"></div>
 <div id="tip"></div>
 <div id="vn"></div>
 
@@ -128,7 +143,7 @@ html,body{margin:0;height:100%;background:#0e0c14;overflow:hidden;font-family:"T
 
   <button id="startBtn">Commencer la balade · Begin</button>
   <p style="font-size:12px;opacity:.75;margin-top:8px">
-    Déplacement : ZQSD / WASD / Flèches · Regarder : Souris (clic) ou glisser · Parler : E · Carnet : P · Son : M
+    Déplacement : ZQSD / WASD / Flèches · Regarder : Souris (clic) ou glisser · Parler : E · Carnet : P · Son : M<br>📱 Mobile : pouce gauche = joystick · pouce droit = regarder · bouton E = parler · 📖 = carnet
   </p>
 </div>
 
@@ -200,7 +215,7 @@ const UI={
     off:"Désactivé",
     timeLbl:{day:"☀️ Jour",dusk:"🌇 Crépuscule",night:"🌙 Nuit"},
     weathLbl:{clear:"✨ Clair",rain:"🌧️ Pluie",snow:"❄️ Neige"},
-    cats:{greet:"Salutations",food:"Flammeküeche & Boulangerie",wine:"Vignes & Cave",village:"Village & Météo",chat:"Discussion & Musique"}
+    cats:{greet:"Salutations",food:"Flammeküeche & Boulangerie",wine:"Vignes & Cave",village:"Village & Météo",chat:"Discussion & Musique",nature:"Nature & Animaux"}
   },
   en:{
     villageName:"Ìm Dìrfel · Village Lane",
@@ -242,7 +257,7 @@ const UI={
     off:"Off",
     timeLbl:{day:"☀️ Day",dusk:"🌇 Dusk",night:"🌙 Night"},
     weathLbl:{clear:"✨ Clear",rain:"🌧️ Rain",snow:"❄️ Snow"},
-    cats:{greet:"Greetings",food:"Flammekueche & Bakery",wine:"Vineyards & Cellar",village:"Village & Weather",chat:"Small Talk & Music"}
+    cats:{greet:"Greetings",food:"Flammekueche & Bakery",wine:"Vineyards & Cellar",village:"Village & Weather",chat:"Small Talk & Music",nature:"Nature & Animals"}
   }
 };
 const tUI=k=>UI[S.lang][k];
@@ -443,7 +458,22 @@ const PHRASES={
   }
 };
 
-function learn(id){if(id && PHRASES[id])S.learned.add(id);}
+Object.assign(PHRASES,{
+  hi_salu:{cat:'greet',bas:"Salü!",haut:"Salü!",fr:"Salut !",en:"Hi!",note:{fr:"« Salü » = salut, comme en Suisse alémanique.",en:"'Salü' = hi, shared with Swiss German."}},
+  thanks_much:{cat:'greet',bas:"Merci vielmol!",haut:"Merci vielmol!",fr:"Merci beaucoup !",en:"Thank you very much!",note:{fr:"« Vielmol » = beaucoup (de fois).",en:"'Vielmol' = many times / very much."}},
+  good_night:{cat:'greet',bas:"Güet Nàcht!",haut:"Güat Nàcht!",fr:"Bonne nuit !",en:"Good night!",note:{fr:"Güet (Nord) / Güat (Sud) = bon.",en:"Güet (North) / Güat (South) = good."}},
+  whats_name:{cat:'chat',bas:"Wie heisch dü?",haut:"Wia heisch dü?",fr:"Comment tu t'appelles ?",en:"What's your name?",note:{fr:"« Heisch » = tu t'appelles.",en:"'Heisch' = you are called."}},
+  not_from:{cat:'chat',bas:"Ìch bìn nìt vo do.",haut:"Ìch bìn nìt vo do.",fr:"Je ne suis pas d'ici.",en:"I'm not from here.",note:{fr:"« Vo do » = d'ici.",en:"'Vo do' = from here."}},
+  look_cat:{cat:'nature',bas:"Luej, mini Kàtz!",haut:"Luaj, mini Kàtz!",fr:"Regarde, mon chat !",en:"Look, my cat!",note:{fr:"« Luej / Luaj » = regarde ; « Kàtz » = chat.",en:"'Luej / Luaj' = look; 'Kàtz' = cat."}},
+  cat_sweet:{cat:'nature',bas:"Dini Kàtz ìsch liab.",haut:"Dini Kàtz ìsch liab.",fr:"Ton chat est adorable.",en:"Your cat is sweet.",note:{fr:"« Liab » = gentil, mignon.",en:"'Liab' = sweet, dear."}},
+  look_fish:{cat:'nature',bas:"Luej, e Fìsch!",haut:"Luaj, a Fìsch!",fr:"Regarde, un poisson !",en:"Look, a fish!",note:{fr:"« Fìsch » = poisson.",en:"'Fìsch' = fish."}},
+  look_stork:{cat:'nature',bas:"Luej, e Storch!",haut:"Luaj, a Storch!",fr:"Regarde, une cigogne !",en:"Look, a stork!",note:{fr:"La cigogne est l'emblème de l'Alsace — comme la Winstub « Zùm Storch ».",en:"The stork is the emblem of Alsace — like the Winstub 'Zùm Storch'."}},
+  flowers_pretty:{cat:'nature',bas:"D'Blüeme sìn scheen.",haut:"D'Blüema sìnn scheen.",fr:"Les fleurs sont magnifiques.",en:"The flowers are beautiful.",note:{fr:"« D'Blüeme / D'Blüema » = les fleurs.",en:"'D'Blüeme / D'Blüema' = the flowers."}},
+  weather_clear:{cat:'village',bas:"S'Wätter ìsch scheen.",haut:"S'Wätter ìsch scheen.",fr:"Il fait beau.",en:"The weather is lovely.",note:{fr:"« S'Wätter » = le temps.",en:"'S'Wätter' = the weather."}},
+  its_cold:{cat:'village',bas:"S'ìsch kàlt.",haut:"S'ìsch kàlt.",fr:"Il fait froid.",en:"It's cold.",note:{fr:"« Kàlt » = froid.",en:"'Kàlt' = cold."}}
+});
+function toast(t){const e=$('toast');if(!e)return;e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,1800);}
+function learn(id){if(id&&PHRASES[id]&&!S.learned.has(id)){S.learned.add(id);toast('📖 +1 · '+S.learned.size+' / '+Object.keys(PHRASES).length);}}
 function pAls(id,d){const p=PHRASES[id];return p?p[d||S.dial]:'';}
 function pTr(id,l){const p=PHRASES[id];return p?p[l||S.lang]:'';}
 
@@ -485,23 +515,13 @@ function updateTopUI(){
   $('weathPill').textContent = tUI('weathLbl')[S.weather];
 }
 
-// ===== THREE.JS SETUP (HIGHER DETAIL) =====
-const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true}),
+// ===== THREE.JS SETUP (PS1 LO-FI: 420px internal height, nearest-neighbour textures) =====
+const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:false}),
       sc=new THREE.Scene(),
-      cam=new THREE.PerspectiveCamera(65,16/9,.1,420);
+      cam=new THREE.PerspectiveCamera(70,16/9,.1,900);
 cam.rotation.order='YXZ';
-
-function rs(){
-  const a=innerWidth/innerHeight;
-  const h=Math.min(720,Math.max(520,innerHeight));
-  R.setSize(Math.round(h*a),h,false);
-  cam.aspect=a;
-  cam.fov=a<1?82:65;
-  cam.updateProjectionMatrix();
-}
-addEventListener('resize',rs);
-rs();
-
+function rs(){const a=innerWidth/innerHeight;R.setSize(Math.round(420*a),420,false);cam.aspect=a;cam.fov=a<1?86:70;cam.updateProjectionMatrix();}
+addEventListener('resize',rs);rs();
 const hemi=new THREE.HemisphereLight(0xfff0d8,0x4a4254,1.0),
       sunL=new THREE.DirectionalLight(0xffcf88,.95),
       plight=new THREE.PointLight(0xffcf88,.6,15);
@@ -530,8 +550,8 @@ function cv(w,h,f,nr){
   c.width=w;c.height=h;
   f(c.getContext('2d'),w,h);
   const t=new THREE.CanvasTexture(c);
-  t.magFilter=THREE.LinearFilter;
-  t.minFilter=THREE.LinearMipmapLinearFilter;
+  t.magFilter=THREE.NearestFilter;
+  t.minFilter=THREE.NearestFilter;
   if(!nr)t.wrapS=t.wrapT=THREE.RepeatWrapping;
   return t;
 }
@@ -572,174 +592,104 @@ const stoneBaseT=cv(256,128,(g,w,h)=>{
   }
 },1);
 
-// Irregular half-timbered upper-floor facade (colombage)
-function colombageTex(wallCol,timberCol,pattern){
+// Irregular half-timbered upper-floor facade (colombage). mask=1 -> only the lit window glass (emissive map)
+function colombageTex(wallCol,timberCol,pattern,mask){
   return cv(256,256,(g,w,h)=>{
-    g.fillStyle=wallCol;g.fillRect(0,0,w,h);
-    for(let i=0;i<320;i++){
-      g.fillStyle=rnd()<.5?'rgba(255,255,255,.08)':'rgba(40,25,15,.06)';
-      g.fillRect(rnd()*w,rnd()*h,4,4);
-    }
-    g.fillStyle=timberCol;
-    g.strokeStyle=timberCol;
-    // Horizontal girts
-    [0,122,246].forEach(y=>g.fillRect(0,y,w,10));
-    // Vertical posts (irregular spacing for authenticity)
     const cols=pattern%2===0?[0,78,168,246]:[0,62,126,190,246];
-    cols.forEach(x=>g.fillRect(x,0,10,h));
-
-    // Diagonal & diamond St. Andrew's cross braces
-    g.lineWidth=7;
-    const drawBrace=(x1,y1,x2,y2)=>{g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
-    for(let r=0;r<2;r++){
-      const y0=r*124+10, y1=(r+1)*124;
-      drawBrace(cols[0]+8,y0,cols[1],y1);
-      drawBrace(cols[1],y0,cols[0]+8,y1);
-      const last=cols[cols.length-1], prev=cols[cols.length-2];
-      drawBrace(prev+8,y0,last,y1);
-      drawBrace(last,y0,prev+8,y1);
+    if(mask){g.fillStyle='#000';g.fillRect(0,0,w,h);}
+    else{
+      g.fillStyle=wallCol;g.fillRect(0,0,w,h);
+      for(let i=0;i<320;i++){g.fillStyle=rnd()<.5?'rgba(255,255,255,.08)':'rgba(40,25,15,.06)';g.fillRect(rnd()*w,rnd()*h,4,4);}
+      g.fillStyle=timberCol;g.strokeStyle=timberCol;
+      [0,122,246].forEach(y=>g.fillRect(0,y,w,10));
+      cols.forEach(x=>g.fillRect(x,0,10,h));
+      g.lineWidth=7;
+      const drawBrace=(x1,y1,x2,y2)=>{g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
+      for(let r=0;r<2;r++){
+        const y0=r*124+10,y1=(r+1)*124,last=cols[cols.length-1],prev=cols[cols.length-2];
+        drawBrace(cols[0]+8,y0,cols[1],y1);drawBrace(cols[1],y0,cols[0]+8,y1);
+        drawBrace(prev+8,y0,last,y1);drawBrace(last,y0,prev+8,y1);
+      }
     }
-
-    // Windows with shutters, mullions & lush geranium boxes
     const winX=pattern%2===0?[96]:[76,142];
-    [26,148].forEach(wy=>{
-      winX.forEach(wx=>{
-        const ww=48, wh=56;
-        // Shutters
-        g.fillStyle=pattern%3===0?'#3a5a3b':(pattern%3===1?'#6e322c':'#3b4f66');
-        g.fillRect(wx-13,wy,12,wh);
-        g.fillRect(wx+ww+1,wy,12,wh);
-        // Window frame & warm lit glass
-        g.fillStyle='#2a1d14';g.fillRect(wx-2,wy-2,ww+4,wh+4);
-        const grd=g.createLinearGradient(0,wy,0,wy+wh);
-        grd.addColorStop(0,'#ffe7a8');grd.addColorStop(1,'#e0a458');
-        g.fillStyle=grd;g.fillRect(wx,wy,ww,wh);
-        // Cross panes
-        g.fillStyle='#3d281a';
-        g.fillRect(wx+ww/2-1,wy,3,wh);
-        g.fillRect(wx,wy+wh/2-1,ww,3);
-        // Flower box + cascading geraniums
-        g.fillStyle='#5c361c';g.fillRect(wx-4,wy+wh+1,ww+8,9);
-        for(let k=0;k<11;k++){
-          g.fillStyle='#2c6e32';g.fillRect(wx-2+k*4.6,wy+wh-2,5,6);
-          g.fillStyle=k%2?'#e63956':'#ff708d';
-          g.fillRect(wx-1+k*4.6,wy+wh-5+(k%3)*2,4,5);
-        }
-      });
-    });
+    [26,148].forEach(wy=>{winX.forEach(wx=>{
+      const ww=48,wh=56;
+      if(mask){g.fillStyle='#ffd27a';g.fillRect(wx,wy,ww,wh);g.fillStyle='#000';g.fillRect(wx+ww/2-1,wy,3,wh);g.fillRect(wx,wy+wh/2-1,ww,3);return;}
+      g.fillStyle=pattern%3===0?'#3a5a3b':(pattern%3===1?'#6e322c':'#3b4f66');
+      g.fillRect(wx-13,wy,12,wh);g.fillRect(wx+ww+1,wy,12,wh);
+      g.fillStyle='#2a1d14';g.fillRect(wx-2,wy-2,ww+4,wh+4);
+      const grd=g.createLinearGradient(0,wy,0,wy+wh);grd.addColorStop(0,'#566a80');grd.addColorStop(1,'#2a3644');
+      g.fillStyle=grd;g.fillRect(wx,wy,ww,wh);
+      g.fillStyle='rgba(255,255,255,.12)';g.fillRect(wx+4,wy+4,10,wh-8);
+      g.fillStyle='#3d281a';g.fillRect(wx+ww/2-1,wy,3,wh);g.fillRect(wx,wy+wh/2-1,ww,3);
+      g.fillStyle='#5c361c';g.fillRect(wx-4,wy+wh+1,ww+8,9);
+      for(let k=0;k<11;k++){g.fillStyle='#2c6e32';g.fillRect(wx-2+k*4.6,wy+wh-2,5,6);g.fillStyle=k%2?'#e63956':'#ff708d';g.fillRect(wx-1+k*4.6,wy+wh-5+(k%3)*2,4,5);}
+    });});
   },1);
 }
 
-// Detailed cobblestone lane & curved village square texture
+// Cobblestone (tiny pixel tile, repeats along the lane)
 function makeCobbleTex(wet){
-  return cv(1024,1024,(g,w,h)=>{
-    g.fillStyle=wet?'#2d3d28':'#455c3a';
-    g.fillRect(0,0,w,h);
-    // Meadow grass & vineyard rows on sides
-    for(let i=0;i<2400;i++){
-      g.fillStyle=rnd()<.5?(wet?'#364a30':'#526e45'):(wet?'#243320':'#394d30');
-      g.fillRect(rnd()*w,rnd()*h,3,4);
-    }
-    // Winding cobblestone lane path
-    const laneX=z=>512+Math.sin(z*0.0085)*58;
-    for(let y=0;y<h;y+=4){
-      const cx=laneX(y);
-      const halfW=112+Math.exp(-Math.pow((y-560)/130,2))*95; // widens at fountain square
-      g.fillStyle=wet?'#3a383c':'#666059';
-      g.fillRect(cx-halfW,y,halfW*2,5);
-    }
-    // Individual small rounded cobblestones + central drainage gutter
-    for(let y=0;y<h;y+=9){
-      const cx=laneX(y);
-      const halfW=108+Math.exp(-Math.pow((y-560)/130,2))*92;
-      for(let x=cx-halfW;x<cx+halfW;x+=11){
-        const ox=((y/9|0)%2)*5;
-        const distCenter=Math.abs((x+ox)-cx);
-        if(distCenter<6){
-          g.fillStyle=wet?'#23252b':'#4a4540'; // central gutter
-        }else{
-          const palette=wet?['#4c4c56','#3d3e47','#5a5b66','#34353d']:['#827b73','#6e6760','#918980','#5e5852'];
-          g.fillStyle=palette[((x|0)+(y|0))%4];
-        }
-        g.beginPath();
-        g.roundRect(x+ox,y,9,7,2);
-        g.fill();
-      }
-    }
-    if(wet){
-      // Warm lantern reflections on wet cobblestones
-      for(let i=0;i<45;i++){
-        const y=rnd()*h, cx=laneX(y)+rr(-60,60);
-        const gr=g.createLinearGradient(0,y,0,y+40);
-        gr.addColorStop(0,'rgba(255,205,120,0.28)');
-        gr.addColorStop(1,'rgba(255,205,120,0)');
-        g.fillStyle=gr;
-        g.fillRect(cx,y,8,40);
-      }
-    }
-  },1);
-}
-
-const cobbleDry=makeCobbleTex(false),
-      cobbleWet=makeCobbleTex(true),
-      groundMat=Ml(0xffffff,{map:cobbleDry});
-const ground=new THREE.Mesh(UP,groundMat);
-ground.rotation.x=-Math.PI/2;
-ground.scale.set(110,110,1);
-W.add(ground);
-
-// Sky & Sun/Moon
-const skyCanvas=document.createElement('canvas');skyCanvas.width=16;skyCanvas.height=256;
-const skyTex=new THREE.CanvasTexture(skyCanvas);
-const sky=new THREE.Mesh(new THREE.SphereGeometry(310,20,14),Mb(0xffffff,{map:skyTex,side:THREE.BackSide,fog:false}));
-sc.add(sky);
-
-const celDisc=new THREE.Mesh(UP,Mb(0xffe4a3,{map:glowT,transparent:true,fog:false,depthWrite:false}));
-celDisc.scale.set(52,52,1);
-sc.add(celDisc);
-
-// ===== VOSGES MOUNTAINS & VINEYARDS =====
-const snowCaps=[];
-function buildVosgesAndVines(){
-  const g=new THREE.Group();
-  // Vineyard slopes just past the village
-  for(let i=-6;i<=6;i++){
-    const hill=new THREE.Mesh(new THREE.SphereGeometry(22,16,12),Ml('#4e6b3b'));
-    hill.scale.set(1.8,.45,1.2);
-    hill.position.set(i*18,0,-46-(Math.abs(i)%2)*6);
-    g.add(hill);
-    // Vineyard rows
-    for(let r=-3;r<=3;r++){
-      bx(14,.35,.25,Ml('#365227'),i*18,3.2+r*.4,-39+r*1.5,g);
-    }
-  }
-  // Conifer trees along foothills
-  for(let i=0;i<36;i++){
-    const tx=rr(-65,65), tz=rr(-34,-54);
-    if(Math.abs(tx)<11 && tz>-38)continue;
-    const h=rr(3.5,6.2);
-    const cone=new THREE.Mesh(new THREE.ConeGeometry(1.3,h,7),Ml('#243d29'));
-    cone.position.set(tx,h/2,tz);
-    g.add(cone);
-  }
-  // Layered Vosges mountain ridges ("Ballons")
-  const ridges=[
-    {z:-125,h:36,col:'#394769',spread:175},
-    {z:-98, h:26,col:'#4c5e78',spread:150},
-    {z:-74, h:18,col:'#526b5c',spread:130}
-  ];
-  ridges.forEach((L,li)=>{
-    for(let i=-8;i<=8;i++){
-      const r=17+(Math.abs(i*3+li)%6)*2.6;
-      const dome=new THREE.Mesh(new THREE.SphereGeometry(r,18,12),Ml(L.col));
-      dome.scale.set(1.85,L.h/r,1.15);
-      dome.position.set(i*(L.spread/8),0,L.z+((i%2)*5));
-      g.add(dome);
-    }
+  return cv(128,128,(g,w,h)=>{
+    g.fillStyle=wet?'#1f2126':'#37332f';g.fillRect(0,0,w,h);
+    const pal=wet?['#4c4c56','#3d3e47','#5a5b66','#34353d']:['#827b73','#6e6760','#918980','#5e5852'];
+    for(let y=0;y<h;y+=8)for(let x=0;x<w;x+=8){const o=(y/8%2)*4;g.fillStyle=pal[rnd()*4|0];g.fillRect((x+o)%w+1,y+1,6,6);}
+    if(wet)for(let i=0;i<16;i++){g.fillStyle='rgba(255,205,120,.2)';g.fillRect(rnd()*w,rnd()*h,2,10);}
   });
-  W.add(g);
 }
-buildVosgesAndVines();
+const cobbleDry=makeCobbleTex(false),cobbleWet=makeCobbleTex(true),groundMat=Ml(0xffffff,{map:cobbleDry});
+const PAVT=cv(64,64,g=>{g.fillStyle='#6a655e';g.fillRect(0,0,64,64);for(let y=0;y<64;y+=16)for(let x=0;x<64;x+=16){g.fillStyle='hsl(30,6%,'+(54+rnd()*14|0)+'%)';g.fillRect(x+(y/16%2?8:0)%64+1,y+1,14,14);}}),
+      GRASST=cv(32,32,g=>{g.fillStyle='#4f7a36';g.fillRect(0,0,32,32);for(let i=0;i<60;i++){g.fillStyle=['#5f8a3f','#44702f','#6a9444'][rnd()*3|0];g.fillRect(rnd()*32,rnd()*32,2,2);}}),
+      WATERT=cv(32,32,g=>{g.fillStyle='#2f5f7a';g.fillRect(0,0,32,32);for(let i=0;i<22;i++){g.fillStyle='#4e8aa6';g.fillRect(rnd()*28,rnd()*32,2,5);}});
+const pavM=Ml(0xffffff,{map:PAVT}),grassM=Ml(0xffffff,{map:GRASST}),waterM=Ml(0xffffff,{map:WATERT});
+const snowC=[];
+function flat(x0,x1,z0,z1,mat,sc_,y){
+  const g=new THREE.PlaneGeometry(x1-x0,z1-z0),uv=g.attributes.uv;
+  for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*(x1-x0)/sc_,uv.getY(i)*(z1-z0)/sc_);
+  g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,mat);m.position.set((x0+x1)/2,y,(z0+z1)/2);W.add(m);return m;
+}
+function cover(x0,x1,z0,z1,y){const m=flat(x0,x1,z0,z1,Ml('#ffffff',{transparent:true,opacity:0,depthWrite:false}),99,y);snowC.push(m);return m;}
+const grassP=flat(-46,46,-26,38,grassM,5,-.005);
+
+// Sky, sun/moon, stars, clouds
+const skyCanvas=document.createElement('canvas');skyCanvas.width=2;skyCanvas.height=256;
+const skyTex=new THREE.CanvasTexture(skyCanvas);
+const sky=new THREE.Mesh(new THREE.SphereGeometry(700,16,12),Mb(0xffffff,{map:skyTex,side:THREE.BackSide,fog:false,depthWrite:false}));
+sc.add(sky);
+const celDisc={visible:true,position:{set(){}},lookAt(){},material:{color:{setHex(){}}}}; // legacy shim
+const sun=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,transparent:true,blending:THREE.AdditiveBlending,fog:false,depthWrite:false}));sky.add(sun);
+const stars=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:'#fff',size:2.2,sizeAttenuation:false,fog:false,transparent:true,depthWrite:false}));
+{const a=[];for(let i=0;i<350;i++){const t=rnd()*6.28,p=rnd()*1.3+.1,r=640;a.push(Math.cos(t)*Math.cos(p)*r,Math.sin(p)*r,Math.sin(t)*Math.cos(p)*r);}stars.geometry.setAttribute('position',new THREE.Float32BufferAttribute(a,3));}
+sky.add(stars);
+const clouds=[];for(let i=0;i<14;i++){const c=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,transparent:true,fog:false,depthWrite:false,opacity:.7}));const a=rnd()*6.28;c.position.set(Math.cos(a)*450,120+rnd()*80,Math.sin(a)*450);c.scale.set(160+rnd()*100,40+rnd()*30,1);sky.add(c);clouds.push(c);}
+
+// Terrain: flat village basin, vineyard slope north, Vosges ballons far away, rolling hills elsewhere
+function th(x,z){
+  const ax=Math.abs(x),dz=z<-26?-z-26:Math.max(0,z-38),d=Math.hypot(Math.max(0,ax-46),dz),m=cl(d/50,0,1),mm=m*m*(3-2*m);
+  const n=(Math.sin(x*.045)+Math.sin(z*.05+1.3)+Math.sin((x+z)*.021)*1.5+Math.sin(x*.11)*.4*Math.cos(z*.09))*3.5;
+  return n*mm+Math.max(0,-z-26)*(.16+.1*Math.sin(x*.015+2))+Math.max(0,-z-100)*(.55+.35*Math.sin(x*.02+z*.01))-.02;
+}
+const TG=new THREE.PlaneGeometry(1300,1300,150,150);TG.rotateX(-Math.PI/2);
+const tp=TG.attributes.position,tc=new Float32Array(tp.count*3),tcS=new Float32Array(tp.count*3);
+for(let i=0;i<tp.count;i++){
+  const x=tp.getX(i),z=tp.getZ(i),h=th(x,z);tp.setY(i,h);
+  const c=new THREE.Color(h>60?'#e8eef2':h>34?'#7d776c':h>9?(((x+z)*.2|0)%2?'#2f5a3a':'#2a5034'):((x*.4|0)+(z*.4|0))%2?'#6a9444':'#587f35');
+  c.multiplyScalar(.9+rnd()*.2);tc.set([c.r,c.g,c.b],i*3);
+  const sn=c.clone().lerp(new THREE.Color('#eef4f8'),h>9?.75:.9);tcS.set([sn.r,sn.g,sn.b],i*3);
+}
+TG.setAttribute('color',new THREE.BufferAttribute(tc.slice(),3));TG.computeVertexNormals();
+const terrain=new THREE.Mesh(TG,Ml('#fff',{vertexColors:true}));W.add(terrain);
+const dm=new THREE.Object3D();
+const pines=new THREE.InstancedMesh(new THREE.ConeGeometry(1.6,5,6),Ml('#27483a'),520);
+{let pn=0;while(pn<520){const x=rr(-420,420),z=rr(-420,300);if(Math.abs(x)<66&&z>-100&&z<44)continue;const h=th(x,z);if(h>45||(h<1&&rnd()<.6))continue;dm.position.set(x,h+2.4,z);dm.rotation.set(0,0,0);dm.scale.setScalar(rr(.8,1.8));dm.updateMatrix();pines.setMatrixAt(pn++,dm.matrix);}}
+W.add(pines);
+const vl=[];for(let z=-34;z>-96;z-=2.6)for(let x=-46;x<=46;x+=5.2)vl.push([x+(((z*7)|0)%2),z]);
+const vines=new THREE.InstancedMesh(UB,Ml('#fff'),vl.length),vcol=new THREE.Color();
+vl.forEach((p,i)=>{dm.position.set(p[0],th(p[0],p[1])+.5,p[1]);dm.rotation.set(0,0,0);dm.scale.set(4.6,.9,.45);dm.updateMatrix();vines.setMatrixAt(i,dm.matrix);vcol.set(rnd()<.18?'#b08a2c':(rnd()<.5?'#3f6a2e':'#4f7a34'));vines.setColorAt(i,vcol);});
+W.add(vines);
+const snowCaps=[];
+const winMats=[];
+function mkWin(){const m=Ml('#27323f',{emissive:0xffcc77,emissiveIntensity:0});m.lit=rnd()<.85;winMats.push(m);return m;}
 
 // ===== IRREGULAR OVERHANGING ALSATIAN HOUSES =====
 const XB=[],DR=[],INT=[],lanternLights=[];
@@ -786,7 +736,7 @@ function alsatianHouse(cx,cz,w,h,d,rotY,palIdx,opts){
   // 2. Overhanging half-timbered upper floors (encorbellement)
   const upH=h-gfH;
   const upTex=colombageTex(pal[0],pal[1],palIdx);
-  const upMat=Ml(0xffffff,{map:upTex});
+  const upMat=Ml(0xffffff,{map:upTex,emissive:0xffffff,emissiveMap:colombageTex(pal[0],pal[1],palIdx,1),emissiveIntensity:0});upMat.lit=rnd()<.85;winMats.push(upMat);
   const upper=new THREE.Mesh(UB,upMat);
   upper.scale.set(w,upH,d);
   upper.position.set(0,gfH+upH/2,0);
@@ -797,7 +747,7 @@ function alsatianHouse(cx,cz,w,h,d,rotY,palIdx,opts){
 
   // 3. Steep pitched triangular gable roof + snow cap
   const roofH=opts.tallRoof?3.8:2.9;
-  const roofMat=Ml('#7a3326');
+  const roofMat=Ml(['#7a3326','#8a4a2a','#6a3a36','#7a4a30'][palIdx%4]);
   const gable=makeGableMesh(w+.35,roofH,d+.35,roofMat);
   gable.position.set(0,h,0);
   g.add(gable);
@@ -813,7 +763,7 @@ function alsatianHouse(cx,cz,w,h,d,rotY,palIdx,opts){
   const zf=d*.40+.03;
   bx(1.25,2.1,.14,Ml('#4a2c18'),opts.doorX||0,1.05,zf,g);
   // Warm ground-floor window
-  bx(1.5,1.25,.1,Mb('#ffe29c'),-(opts.doorX||0)+(opts.doorX?0:1.6),1.35,zf,g);
+  bx(1.5,1.25,.1,mkWin(),-(opts.doorX||0)+(opts.doorX?0:1.6),1.35,zf,g);
 
   // Venue-specific signage & street furniture
   if(opts.venue==='winstub'){
@@ -908,69 +858,105 @@ XB.push([-7.0,-24.8,7.0,-24.2]);
   lanternLights.push(gl);
 });
 
-// ===== WEATHER PARTICLES (RAIN & SNOW) =====
-const PN=1800, pPos=new Float32Array(PN*3);
-for(let i=0;i<PN;i++){
-  pPos[i*3]=rr(-22,22);
-  pPos[i*3+1]=rr(0,22);
-  pPos[i*3+2]=rr(-22,22);
+// ===== NEW VILLAGE SURFACES, TRAILS, STREAM, GARDEN, TERRACE =====
+const BR=[[-12.5,12.5,-24,28],[-44,-5,2.9,5.3],[-44,-34,-.5,9.5],[5,19,1.5,3.3],[17,30.5,-3,8]];
+function inB(x,z){return BR.some(r=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3]);}
+{
+  // irregular cobbled lane (edges wobble, bulges at the fountain square)
+  const P3=[],UV=[],IX=[];
+  for(let i=0;i<30;i++){
+    const z=31-i*2,bump=Math.exp(-Math.pow((z-3)/4.5,2))*1.8,xl=-(5.1+.55*Math.sin(z*.41)+bump*.7),xr=5.1+.5*Math.sin(z*.33+1)+bump;
+    P3.push(xl,.01,z,xr,.01,z);UV.push(xl/3,z/3,xr/3,z/3);
+    if(i){const a=(i-1)*2;IX.push(a,a+1,a+2,a+1,a+3,a+2);}
+  }
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(P3,3));lg.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));lg.setIndex(IX);lg.computeVertexNormals();
+  W.add(new THREE.Mesh(lg,groundMat));
+  flat(-6.7,-4.9,-26,31,pavM,2.4,.012);flat(4.9,6.7,-26,31,pavM,2.4,.012);
+  const pc=new THREE.CircleGeometry(4.3,24),pu=pc.attributes.uv;for(let i=0;i<pu.count;i++)pu.setXY(i,pu.getX(i)*4,pu.getY(i)*4);pc.rotateX(-Math.PI/2);
+  const pm=new THREE.Mesh(pc,pavM);pm.position.set(-2.4,.013,3);W.add(pm);
+  // side trails
+  flat(-44,-32,2.6,5.6,pavM,2.4,.012);flat(-28,-5,2.6,5.6,pavM,2.4,.012);flat(5,19,1.2,3.6,pavM,2.4,.012);flat(17,31,-3.6,8.6,pavM,2.4,.012);
+  // stream + banks + footbridge
+  const sw=flat(-31.2,-28.8,-27,39,waterM,4,.0);
+  const stn=Ml('#8a847a'),wood=Ml('#6e4726'),dwood=Ml('#4a2c18');
+  [-31.45,-28.55].forEach(x=>{bx(.3,.4,29.5,stn,x,.18,-12.5);bx(.3,.4,33,stn,x,.18,22.3);});
+  bx(4.4,.22,2.9,wood,-30,.36,4.1);bx(4.4,.7,.12,dwood,-30,.8,2.75);bx(4.4,.7,.12,dwood,-30,.8,5.45);
+  // low garden walls along the trails, fences round the garden and terrace
+  [[-26.5,-12.6,2.4],[-26.5,-12.6,5.9]].forEach(a=>bx(a[1]-a[0],.9,.3,stn,(a[0]+a[1])/2,.45,a[2]));
+  [[12.6,17,.9],[12.6,17,3.9]].forEach(a=>bx(a[1]-a[0],.9,.3,stn,(a[0]+a[1])/2,.45,a[2]));
+  [[-44,-34,-.5],[-44,-34,9.5]].forEach(a=>bx(a[1]-a[0],.9,.15,wood,(a[0]+a[1])/2,.45,a[2]));
+  bx(.15,.9,10,wood,-44,.45,4.5);bx(.15,.9,6.2,wood,-34,.45,-.8+0);bx(.15,.9,3.6,wood,-34,.45,7.6);
+  bx(.15,.9,11.6,wood,30.6,.45,2.5);bx(13.6,.9,.15,wood,23.8,.45,-3.1);bx(13.6,.9,.15,wood,23.8,.45,8.1);
+  // lane props
+  const bench=(x,z,r)=>{const g=new THREE.Group();bx(1.5,.1,.45,wood,0,.5,0,g);bx(1.5,.5,.08,wood,0,.85,-.22,g);bx(.1,.5,.4,dwood,-.6,.25,0,g);bx(.1,.5,.4,dwood,.6,.25,0,g);g.position.set(x,0,z);g.rotation.y=r;W.add(g);XB.push([x-.85,z-.4,x+.85,z+.4]);};
+  const tree=(x,z,c,hh)=>{hh=hh||1;bx(.35,2.8*hh,.35,Ml('#5a3a22'),x,1.4*hh,z);[[0,3.8,0,2.6],[.9,3.1,.5,1.8],[-.9,3.3,-.4,1.9]].forEach(a=>bx(a[3],a[3]*.9,a[3],Ml(c),x+a[0],a[1]*hh,z+a[2]));XB.push([x-.4,z-.4,x+.4,z+.4]);};
+  const barrel=(x,z)=>{bx(.7,.8,.7,Ml('#5c381e'),x,.4,z,W,UC);bx(.55,.3,.55,Ml(['#e84a8a','#f0c030','#d84040','#a050d0'][rnd()*4|0]),x,.95,z);XB.push([x-.4,z-.4,x+.4,z+.4]);};
+  tree(3.9,-7.6,'#6aa044');tree(-4.3,-16.8,'#7aaa4a');tree(4.2,22.8,'#c8782a');
+  [[-5.3,-8.3],[5.2,9.8],[-5.2,22],[5.1,-15.8],[-5.3,0.2],[5.2,5.9]].forEach(a=>barrel(a[0],a[1]));
+  // far trees behind the roofs
+  [[-18,-12],[-19,14],[18,-14],[19,16],[-22,-20],[22,22],[-40,-12],[40,-10],[-38,22],[38,24]].forEach(a=>tree(a[0],a[1],['#5f8a3f','#d89a30','#c8782a','#6aa044'][rnd()*4|0],1.6));
+  // left garden (Odile)
+  [[-41.5,1.5],[-39.5,1.5],[-37.5,1.5],[-41.5,7.5],[-39.5,7.5],[-37.5,7.5]].forEach((a,i)=>{bx(1.6,.25,1.1,Ml('#5a3a22'),a[0],.12,a[1]);bx(1.5,.2,1,Ml(['#e84a8a','#f0c030','#fff','#a050d0','#e06030','#d84040'][i]),a[0],.3,a[1]);});
+  bench(-42,4.5,Math.PI/2);tree(-36,8.2,'#6aa044');
+  // right terrace: bench, tree, stork pole
+  bench(28.8,2.5,-Math.PI/2);tree(22,-1.2,'#d89a30');
+  bx(.22,5.5,.22,dwood,26,2.75,6.4);bx(1.3,.4,1.3,Ml('#6a4a2a'),26,5.6,6.4);bx(.34,.4,.7,Mb('#fff'),26,6.05,6.4);bx(.1,.1,.55,Mb('#d33'),26,6.1,6.8);XB.push([25.6,6,26.4,6.8]);
+  // trail lanterns
+  [[-12,2.5],[-24,2.5],[-38,9],[15,1],[22,7.6],[29.5,-2.8]].forEach(p=>{bx(.12,3,.12,Ml('#262220'),p[0],1.5,p[1]);bx(.3,.36,.3,Mb('#ffd480'),p[0],3.1,p[1]);lanternLights.push(glow('#ffbe66',2.6,2.6,p[0],3.1,p[1],0,W,.45));});
+  const nm=(t,w)=>{const m=new THREE.Mesh(UP,Mb(0xffffff,{map:signTex(t,'#3b1d14','#ffd884')}));m.scale.set(w,.7,1);return m;};
+  const sg1=nm('BLÜEMEGÀRTE',2.6);sg1.position.set(-43.8,1.8,4.5);sg1.rotation.y=Math.PI/2;W.add(sg1);
+  const sg2=nm('STORCHENEST',2.6);sg2.position.set(26,1.7,7.2);W.add(sg2);
+  cover(-46,46,-26,38,.02);cover(-44,31,-3.6,9.6,.022);
+  W.userData.stream=sw;
 }
-const pGeo=new THREE.BufferGeometry();
-pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
-const pMat=new THREE.PointsMaterial({color:0xdce8ff,size:.16,transparent:true,opacity:.75});
-const precip=new THREE.Points(pGeo,pMat);
-precip.frustumCulled=false;
-sc.add(precip);
 
+// ===== WEATHER (rain streaks / snow flakes) + TIME-OF-DAY ENVIRONMENT =====
+const precip={visible:false}; // legacy shim
+const wgp=new THREE.Group();sc.add(wgp);
+const RN=1800,rp=new Float32Array(RN*6),SN=1500,spn=new Float32Array(SN*3);
+for(let i=0;i<RN;i++){const x=rr(-16,16),y=rr(0,18),z=rr(-16,16);rp.set([x,y,z,x+.06,y+.9,z],i*6);}
+for(let i=0;i<SN;i++)spn.set([rr(-16,16),rr(0,18),rr(-16,16)],i*3);
+const rainL=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:'#9ab',transparent:true,opacity:.5}));rainL.geometry.setAttribute('position',new THREE.BufferAttribute(rp,3));
+const snowP=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:'#fff',size:.14}));snowP.geometry.setAttribute('position',new THREE.BufferAttribute(spn,3));
+rainL.frustumCulled=snowP.frustumCulled=false;wgp.add(rainL,snowP);
+function wxUpd(dt,t){
+  const on=!S.in&&S.weather!=='clear';wgp.visible=on;if(!on)return;
+  wgp.position.set(cam.position.x,0,cam.position.z);rainL.visible=S.weather==='rain';snowP.visible=S.weather==='snow';
+  if(S.weather==='rain'){for(let i=0;i<RN;i++){let y=rp[i*6+1]-24*dt;if(y<0)y+=18;rp[i*6+1]=y;rp[i*6+4]=y+.9;}rainL.geometry.attributes.position.needsUpdate=true;}
+  else{for(let i=0;i<SN;i++){let y=spn[i*3+1]-1.3*dt;if(y<0)y+=18;spn[i*3+1]=y;spn[i*3]+=Math.sin(t+i)*.4*dt;}snowP.geometry.attributes.position.needsUpdate=true;}
+}
+function updateWorldFx(dt,t){
+  const sw=W.userData.stream;if(sw&&sw.material.map)sw.material.map.offset.y-=dt*.05;
+  clouds.forEach((c,i)=>{const a=Math.atan2(c.position.z,c.position.x)+dt*.003*(1+i%3);c.position.x=Math.cos(a)*450;c.position.z=Math.sin(a)*450;});
+}
+const ENV=[
+ {top:'#4f8fe0',hor:'#cfe6f4',hs:'#cfe4ff',hg:'#7a7a5a',hi:1.1,dl:'#fff2d4',di:.95,lamp:.1,win:0,pl:.15,sun:'#fff3b0',sp:[200,260,-300],ss:90,cl:'#ffffff'},
+ {top:'#3d3a7e',hor:'#ff9d5c',hs:'#ffc0a0',hg:'#4a3a55',hi:.85,dl:'#ff9a5a',di:.8,lamp:.6,win:.6,pl:.5,sun:'#ff8a40',sp:[-320,40,-300],ss:120,cl:'#ff9a80'},
+ {top:'#050818',hor:'#1b2a55',hs:'#4a5c9c',hg:'#151528',hi:.7,dl:'#8da0e0',di:.4,lamp:1,win:1.15,pl:.9,sun:'#dfe8ff',sp:[150,230,-280],ss:45,cl:'#2a3050'}];
+const TI={day:0,dusk:1,night:2},ENVC={hor:new THREE.Color('#6b5668')};
+const gyc=c=>{const l=(c.r+c.g+c.b)/3;return new THREE.Color(l,l,l*1.04);},mixc=(h,t)=>{const c=new THREE.Color(h);return t?c.lerp(gyc(c),t):c;};
 function applyEnvironment(){
-  const inside=!!S.in;
-  const g=skyCanvas.getContext('2d');
-  const grd=g.createLinearGradient(0,0,0,256);
-
-  if(S.time==='day'){
-    grd.addColorStop(0,'#3b78b8');
-    grd.addColorStop(.55,'#7eb6e6');
-    grd.addColorStop(.85,'#cbe4f7');
-    grd.addColorStop(1,'#eef6fc');
-    hemi.color.setHex(0xffffff);hemi.groundColor.setHex(0x6b705c);hemi.intensity=1.15;
-    sunL.color.setHex(0xfff5e0);sunL.intensity=1.05;
-    celDisc.material.color.setHex(0xfffbe0);
-  }else if(S.time==='dusk'){
-    grd.addColorStop(0,'#1f2852');
-    grd.addColorStop(.45,'#574d7a');
-    grd.addColorStop(.78,'#cf7c61');
-    grd.addColorStop(1,'#f7c87e');
-    hemi.color.setHex(0xffe4bd);hemi.groundColor.setHex(0x3e3547);hemi.intensity=.92;
-    sunL.color.setHex(0xffb56b);sunL.intensity=.85;
-    celDisc.material.color.setHex(0xffe09e);
-  }else{
-    grd.addColorStop(0,'#060814');
-    grd.addColorStop(.55,'#101633');
-    grd.addColorStop(.88,'#1d264a');
-    grd.addColorStop(1,'#2b355c');
-    hemi.color.setHex(0x6f86b8);hemi.groundColor.setHex(0x1b1924);hemi.intensity=.58;
-    sunL.color.setHex(0x8aa8e6);sunL.intensity=.35;
-    celDisc.material.color.setHex(0xf2f5ff);
-  }
-  g.fillStyle=grd;g.fillRect(0,0,16,256);
-  skyTex.needsUpdate=true;
-
-  // Lantern glow stronger at dusk & night
-  const lOp=S.time==='night'?.85:(S.time==='dusk'?.48:.12);
-  lanternLights.forEach(l=>l.material.opacity=lOp);
-
-  // Weather effects
-  groundMat.map=(S.weather==='rain')?cobbleWet:cobbleDry;
-  groundMat.color.setHex(S.weather==='snow'?0xeef3ff:0xffffff);
-  groundMat.needsUpdate=true;
-  snowCaps.forEach(s=>s.visible=(S.weather==='snow'));
-
-  precip.visible=(!inside && S.weather!=='clear');
-  if(S.weather==='rain'){
-    pMat.color.setHex(0xa8c6eb);pMat.size=.12;pMat.opacity=.65;
-  }else if(S.weather==='snow'){
-    pMat.color.setHex(0xffffff);pMat.size=.22;pMat.opacity=.88;
-  }
+  const e=ENV[TI[S.time]],wx=S.weather==='rain'?1:S.weather==='snow'?2:0,t=wx?(wx===1?.8:.55):0,top=mixc(e.top,t),hor=mixc(e.hor,t);
+  if(wx===2&&S.time==='day')hor.lerp(new THREE.Color('#e8eef4'),.5);
+  ENVC.hor.copy(hor);
+  const g=skyCanvas.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);
+  gr.addColorStop(0,'#'+top.getHexString());gr.addColorStop(.5,'#'+hor.getHexString());gr.addColorStop(1,'#'+hor.clone().multiplyScalar(.7).getHexString());
+  g.fillStyle=gr;g.fillRect(0,0,2,256);skyTex.needsUpdate=true;
+  if(S.in){hemi.color.setHex(0xffe2b8);hemi.groundColor.setHex(0x5a4030);hemi.intensity=.6;sunL.intensity=0;plight.intensity=.25;return;}
+  sun.position.set(e.sp[0],e.sp[1],e.sp[2]);sun.scale.set(e.ss*(S.time==='night'?1:2),e.ss*(S.time==='night'?1:2),1);sun.material.color.set(e.sun);sun.material.opacity=wx?.12:1;
+  stars.material.opacity=S.time==='night'?(wx?.12:1):(S.time==='dusk'&&!wx?.25:0);
+  clouds.forEach(c=>{c.material.color.set(wx?(S.time==='night'?'#1a1e2a':'#7a8088'):e.cl);c.material.opacity=wx?.95:.55;});
+  hemi.color.copy(mixc(e.hs,t*.6));hemi.groundColor.copy(mixc(e.hg,t*.6));hemi.intensity=e.hi*(1-.1*wx);
+  sunL.color.set(e.dl);sunL.intensity=e.di*(wx?.35:1);plight.intensity=e.pl*(wx?1.1:1);
+  fogV.near=10;fogV.far=wx===1?90:wx===2?65:(S.time==='day'?420:360);
+  const lop=Math.min(1,e.lamp+(wx&&S.time==='day'?.3:0))*.9;lanternLights.forEach(l=>l.material.opacity=lop);
+  winMats.forEach(m=>m.emissiveIntensity=m.lit?e.win+(wx&&S.time==='day'?.35:0):0);
+  groundMat.map=wx===1?cobbleWet:cobbleDry;groundMat.needsUpdate=true;
+  snowCaps.forEach(s=>s.visible=wx===2);
+  snowC.forEach(m=>{m.material.color.set(wx===1?'#2a3a4c':'#ffffff');m.material.opacity=wx===1?.22:wx===2?.85:0;});
+  grassP.visible=wx!==2;
+  terrain.geometry.attributes.color.array.set(wx===2?tcS:tc);terrain.geometry.attributes.color.needsUpdate=true;
+  pines.material.color.set(wx===2?'#d8e4ea':'#27483a');
 }
 
 // ===== CHARACTERS (3D NPCs + STROLLING VILLAGERS) =====
@@ -1004,7 +990,7 @@ function person(o){
 
 const anim=[],strollers=[];
 function addNPC(parent,arrB,arrI,x,z,ry,id,name,style){
-  const p=person(style);
+  const p=person(style);if(style.sc)p.scale.setScalar(style.sc);
   p.position.set(x,0,z);
   p.rotation.y=ry;
   parent.add(p);
@@ -1019,6 +1005,13 @@ addNPC(W,XB,INT, 4.4, 9.8,-Math.PI/2,'lina',  'Lina',    {top:'#3b6e8c',skirt:'#
 addNPC(W,XB,INT, 1.8,-23.2,Math.PI,  'claire','Claire',  {top:'#c97a34',bot:'#2d3b32',long:1,hair:'#3a2418'});
 addNPC(W,XB,INT,-4.2,15.5, Math.PI/2,'lukas', 'Lukas',   {top:'#4b6982',bot:'#2a2d36',hair:'#5e3d24'});
 
+// New outdoor villagers: garden, fountain, stream, terrace
+addNPC(W,XB,INT,-39.5,4.5, Math.PI/2,'odile','Odile',{top:'#5a9a50',skirt:'#3a3a2c',long:1,hair:'#7a3a1a'});
+addNPC(W,XB,INT, 0.3, 5.8,-Math.PI/2,'mimi', 'Mimi', {top:'#e86a9a',skirt:'#2b2b38',long:1,hair:'#3a2a1a',sc:.72});
+addNPC(W,XB,INT,-26.8, 5.05,-Math.PI/2,'seppi','Seppi',{top:'#4a6a8a',bot:'#3a3328',hair:'#aaaaaa'});
+addNPC(W,XB,INT, 24.2, 2.6,-Math.PI/2,'fritz','Fritz',{top:'#e8c030',bot:'#2a3a6a',hair:'#5a3a1a'});
+INT.push([-30,4.1,()=>S.lang==='fr'?'Ruisseau (Bàch)':'Stream (Bàch)','stream']);
+INT.push([26,5.4,()=>S.lang==='fr'?'Nid de cigogne':'Stork nest','stork_nest']);
 // Outdoor landmarks
 INT.push([-2.4, 3.0, ()=>S.lang==='fr'?'Fontaine du village (Brunnen)':'Village Fountain (Brunnen)','fountain']);
 INT.push([-2.2,-23.8,()=>S.lang==='fr'?'Panorama Vignes & Vosges':'Vineyards & Vosges Overlook','overlook']);
@@ -1453,9 +1446,29 @@ const D={
   kougelhopf_case:{sp:'Kougelhopf',pid:'kougelhopf',choices:[{pid:'ask_price',end:true}]}
 };
 
+Object.assign(D,{
+  odile:{sp:'Odile',pid:'flowers_pretty',choices:[
+    {pid:'thanks_much',reply:{bas:"Gärn gscheh! D'Gerànie blüeje bìs zum Wìnter.",haut:"Gärn gscheh! D'Gerània blüaja bìs zum Wìnter.",fr:"Avec plaisir ! Les géraniums fleurissent jusqu'à l'hiver.",en:"My pleasure! The geraniums bloom right up to winter."},end:true},
+    {pid:'hi_salu',reply:{bas:"Salü! Kumm, rüech àn de Blüeme!",haut:"Salü! Kumm, rüach àn da Blüema!",fr:"Salut ! Viens, sens les fleurs !",en:"Hi! Come, smell the flowers!"},end:true}]},
+  mimi:{sp:'Mimi',pid:'whats_name',choices:[
+    {pid:'not_from',reply:{bas:"Ìch bìn d'Mimi! Kumm, ìch zeig dr mini Kàtz.",haut:"Ìch bìn d'Mimi! Kumm, ìch zeig dr mini Kàtz.",fr:"Moi, c'est Mimi ! Viens, je te montre mon chat.",en:"I'm Mimi! Come, I'll show you my cat."},next:'mimi_cat'}]},
+  mimi_cat:{sp:'Mimi',pid:'look_cat',choices:[
+    {pid:'cat_sweet',reply:{bas:"Gäll! Si heisst Mìnouche.",haut:"Gäll! Si heisst Mìnouche.",fr:"N'est-ce pas ! Elle s'appelle Minouche.",en:"Isn't she! Her name is Minouche."},end:true}]},
+  seppi:{sp:'Seppi',pid:'look_fish',choices:[
+    {pid:'whats_name',reply:{bas:"Ìch heiss Seppi. Ìch fàng nìt viel, àwer s'ìsch rüehjig.",haut:"Ìch heiss Seppi. Ìch fàng nìt viel, àwer s'ìsch rüahjig.",fr:"Moi, c'est Seppi. Je n'en prends pas beaucoup, mais c'est paisible.",en:"I'm Seppi. I don't catch much, but it's peaceful."},end:true},
+    {pid:'goodbye',reply:{bas:"Àdjee! Màch's güet!",haut:"Àdjee! Màch's güat!",fr:"Au revoir ! Prends soin de toi !",en:"Goodbye! Take care!"},end:true}]},
+  fritz:{sp:'Fritz',pid:'look_stork',choices:[
+    {pid:'thanks_much',reply:{bas:"D'Störch kumme jedes Johr zrìck uf d'Dächer.",haut:"D'Störch kumma jedes Johr zrìck uf d'Dächer.",fr:"Les cigognes reviennent chaque année sur les toits.",en:"The storks return to the rooftops every year."},next:'fritz_wx'}]},
+  fritz_wx:{sp:'Fritz',choices:[
+    {pid:'goodbye',reply:{bas:"Màch's güet, un bleib trucke!",haut:"Màch's güat, un bliib trucka!",fr:"Prends soin de toi, et reste au sec !",en:"Take care, and stay dry!"},end:true}]},
+  stork_nest:{sp:'Storch · Cigogne',pid:'look_stork',choices:[{pid:'weather_calm',end:true}]},
+  stream:{sp:'Bàch · Ruisseau',pid:'look_fish',choices:[{pid:'weather_calm',end:true}]}
+});
+Object.defineProperty(D.fritz_wx,'pid',{enumerable:true,get:()=>S.weather==='rain'?'weather_rain':S.weather==='snow'?'weather_snow':'weather_clear'});
 // ===== VN DIALOGUE ENGINE =====
 const vn=$('vn');
 const PORT={
+  Odile:['#5a9a50','#7a3a1a','#2a3a2a',1],Mimi:['#e86a9a','#3a2a1a','#33222b',1],Fritz:['#e8c030','#5a3a1a','#243048',0],Seppi:['#4a6a8a','#aaaaaa','#223340',0],
   Hansi:['#f5efe6','#7a5a42','#3b5e43',0],
   Georges:['#7a4832','#b8b8b8','#2f2438',0],
   Elsa:['#8a4252','#4a2c18','#33222b',1],
@@ -1588,7 +1601,7 @@ function showNode(nodeId,customReply,speakerOverride,nextAfterReply){
 }
 
 // ===== AUDIO SYSTEM (GITHUB REPO MP3 + WEB AUDIO FALLBACK) =====
-let A=null,master,mute=false,mp3={},chordT=0,chordIdx=0;
+let A=null,master,mute=false,mp3={},chordT=0,chordIdx=0,rainG,windG;
 const CHORDS=[[261.6,329.6,392.0],[220.0,261.6,329.6],[174.6,220.0,261.6],[196.0,246.9,293.7]];
 
 function initAudio(){
@@ -1598,6 +1611,9 @@ function initAudio(){
     master=A.createGain();
     master.gain.value=.65;
     master.connect(A.destination);
+    const nb=A.createBuffer(1,A.sampleRate*2,A.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+    const mkN=(ty,f)=>{const sr=A.createBufferSource();sr.buffer=nb;sr.loop=true;const fl=A.createBiquadFilter();fl.type=ty;fl.frequency.value=f;const gn=A.createGain();gn.gain.value=0;sr.connect(fl).connect(gn).connect(master);sr.start();return gn;};
+    rainG=mkN('highpass',2500);windG=mkN('lowpass',500);
 
     // Loads audio/music.mp3 (for the Winstub) and audio/village.mp3 (optional outdoor ambience)
     ['music','village'].forEach(nm=>{
@@ -1637,6 +1653,7 @@ function stepSound(){
 function updateAudio(dt){
   if(!A)return;
   const t=A.currentTime;
+  if(rainG){rainG.gain.setTargetAtTime(mute?0:(S.weather==='rain'?(S.in?.03:.13):0),t,.5);windG.gain.setTargetAtTime(mute?0:(S.in?0:.04+(S.weather==='clear'?0:.06)),t,.5);}
   const distWinstub=Math.hypot(pos.x-5.3,pos.z-7.5);
   const inWinstub=S.in==='winstub';
 
@@ -1738,24 +1755,18 @@ function drawNotebook(){
 
 function drawMinimap(){
   const c=$('mp');if(!c)return;
-  const g=c.getContext('2d');
+  const g=c.getContext('2d'),X=x=>160+x*2.7,Z=z=>130+z*4.0,r=(x0,z0,x1,z1,col)=>{g.fillStyle=col;g.fillRect(X(x0),Z(z0),(x1-x0)*2.7,(z1-z0)*4.0);};
   g.fillStyle='#2a3b26';g.fillRect(0,0,320,260);
-  g.fillStyle='#6e675f';g.fillRect(144,18,32,232);
-  g.beginPath();g.arc(160,152,24,0,7);g.fill();
-  g.fillStyle='#4a5a75';g.fillRect(0,0,320,24);
-  g.fillStyle='#ffe8b8';g.font='10px sans-serif';g.fillText('⛰️ Vignes & Vosges',112,15);
-
-  g.fillStyle='#d96b43';g.fillRect(180,158,24,22);g.fillText('🍷 Winstub',208,172);
-  g.fillStyle='#e0a84b';g.fillRect(118,195,22,20);g.fillText('🥨 Bäckerei',64,209);
-  g.fillStyle='#8c5496';g.fillRect(180,192,22,20);g.fillText('🍇 Wìnkeller',206,206);
-  g.fillStyle='#5ca4c9';g.beginPath();g.arc(150,150,6,0,7);g.fill();g.fillText('⛲',135,153);
-
-  const px=S.in?(S.back?S.back[0]:0):pos.x;
-  const pz=S.in?(S.back?S.back[1]:10):pos.z;
-  const mx=160+px*3.8, my=140+pz*3.8;
-  g.fillStyle='#ffdf59';g.strokeStyle='#000';
-  g.beginPath();g.arc(mx,my,5,0,7);g.fill();g.stroke();
-  g.fillStyle='#fff';g.fillText(tUI('mapYou'),8,250);
+  r(-46,-30,46,-26,'#4a5a75');r(-5,-26,5,30,'#6e675f');r(-44,2.6,-5,5.6,'#8a8378');r(5,1.2,19,3.6,'#8a8378');r(17,-3.6,31,8.6,'#8a8378');r(-44,-.5,-34,9.5,'#3a6a3a');r(-31.2,-26,-28.8,30,'#4a8fb4');
+  g.fillStyle='#8a8378';g.beginPath();g.arc(X(-2.4),Z(3),11,0,7);g.fill();
+  g.fillStyle='#5ca4c9';g.beginPath();g.arc(X(-2.4),Z(3),5,0,7);g.fill();
+  g.font='10px sans-serif';g.fillStyle='#fff';
+  g.fillText('⛰️ Vignes & Vosges',100,14);
+  g.fillText('🍷 Winstub',X(6),Z(7.5)+3);g.fillText('🥨 Bäckerei',X(-6)-52,Z(17.5)+3);g.fillText('🍇 Wìnkeller',X(6),Z(16.5)+3);
+  g.fillText('💐',X(-41),Z(4.5)+3);g.fillText('🐟',X(-30)-4,Z(10));g.fillText('🦩'.replace('🦩','🐦'),X(26),Z(6.4));
+  const px=S.in?(S.back?S.back[0]:0):pos.x,pz=S.in?(S.back?S.back[1]:10):pos.z;
+  g.fillStyle='#ffdf59';g.strokeStyle='#000';g.beginPath();g.arc(X(px),Z(pz),5,0,7);g.fill();g.stroke();
+  g.fillStyle='#fff';g.fillText(tUI('mapYou'),8,252);
 }
 
 // ===== INPUT & MOVEMENT =====
@@ -1857,7 +1868,7 @@ function enterRoom(key){
     rm.g.visible=true;
     pos.x=rm.W/2;pos.z=1.7;yaw=Math.PI;pit=0;
     sc.fog=null;
-    updateTopUI();
+    updateTopUI();applyEnvironment();
   });
 }
 
@@ -1886,7 +1897,7 @@ function mono(txt){
 }
 
 // ===== MAIN LOOP =====
-const fogV=new THREE.FogExp2(0x6b5668,.008);
+const fogV=new THREE.Fog(0x6b5668,10,360);
 let last=performance.now(),tAcc=0;
 applyEnvironment();
 
@@ -1911,12 +1922,11 @@ function update(dt){
     const dz=(-mx/len*Math.sin(yaw)+mz/len*Math.cos(yaw))*spd;
 
     const B=rm?rm.B:XB;
-    const x1=rm?.45:-14, x2=rm?rm.W-.45:14;
-    const z1=rm?.45:-24, z2=rm?rm.D-.45:28;
+    const okf=(x,z)=>rm?(x>.45&&x<rm.W-.45&&z>.45&&z<rm.D-.45):inB(x,z);
 
     const nx=pos.x+dx, nz=pos.z+dz;
-    if(!hit(nx,pos.z,B)&&nx>x1&&nx<x2)pos.x=nx;
-    if(!hit(pos.x,nz,B)&&nz>z1&&nz<z2)pos.z=nz;
+    if(!hit(nx,pos.z,B)&&okf(nx,pos.z))pos.x=nx;
+    if(!hit(pos.x,nz,B)&&okf(pos.x,nz))pos.z=nz;
 
     const dStep=Math.hypot(dx,dz);
     stepD+=dStep;bob+=dStep*3.2;
@@ -1929,10 +1939,7 @@ function update(dt){
   plight.position.set(cam.position.x,2.3,cam.position.z);
 
   if(!rm){
-    const fogCol=S.time==='day'?0x9bc4e2:(S.time==='dusk'?0x6b5668:0x141b36);
-    fogV.color.setHex(fogCol);
-    sc.background=new THREE.Color(fogCol);
-    sc.fog=fogV;
+    fogV.color.copy(ENVC.hor);sc.background=ENVC.hor;sc.fog=fogV;
     sky.position.copy(cam.position);
     celDisc.position.set(cam.position.x-45,cam.position.y+(S.time==='day'?65:36),cam.position.z-165);
     celDisc.lookAt(cam.position);
@@ -1949,24 +1956,13 @@ function update(dt){
       s.g.userData.L[1].rotation.x=-Math.sin(s.ph)*.45;
     });
 
-    // Rain / Snow animation
-    if(precip.visible){
-      const arr=pGeo.attributes.position.array;
-      const fallSpd=S.weather==='rain'?19:2.8;
-      for(let i=0;i<PN;i++){
-        arr[i*3+1]-=dt*fallSpd;
-        if(S.weather==='snow')arr[i*3]+=Math.sin(tAcc*1.5+i)*dt*.5;
-        if(arr[i*3+1]<0)arr[i*3+1]+=22;
-      }
-      pGeo.attributes.position.needsUpdate=true;
-      precip.position.set(pos.x,0,pos.z);
-    }
+    wxUpd(dt,tAcc);
   }else{
     sc.background=new THREE.Color(rm.bg);
   }
 
   anim.forEach((p,i)=>{p.rotation.z=Math.sin(tAcc*2.2+i)*.022;});
-  updateAudio(dt);
+  updateAudio(dt);updateWorldFx(dt,tAcc);
 
   near=null;
   let best=9,label='';
