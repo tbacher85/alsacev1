@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Ìm Dìrfel — Un soir en Alsace</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0e0c14;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#f4efe6;touch-action:none;user-select:none;-webkit-user-select:none}
+#c{width:100vw;height:100vh;object-fit:fill;image-rendering:auto;display:block}
+#dith{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px)}
+#top{position:fixed;top:0;left:0;right:0;padding:8px 12px 18px;background:linear-gradient(#120e18d8,#120e1800);font-size:12px;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#place{font:700 18px Georgia,serif;color:#ffd98e;letter-spacing:.03em}
+#sub{color:#dfd3c0;font-size:12px;margin-top:2px}
+#topRight{display:flex;gap:6px;align-items:center;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+.hud-pill{background:#231b2ed9;border:1px solid #8a6d4b;border-radius:14px;padding:4px 10px;font-size:11px;color:#ffe6b3;white-space:nowrap;cursor:pointer}
+.hud-pill:hover{background:#382a47;border-color:#f2be6b}
+#mono{position:fixed;top:66px;left:8%;right:8%;text-align:center;font-style:italic;font-size:14px;color:#fff4dc;text-shadow:0 1px 4px #000;opacity:0;transition:opacity .7s;pointer-events:none}
+#tip{position:fixed;bottom:27%;left:50%;transform:translateX(-50%);padding:9px 18px;background:#18121ee6;border:1px solid #f2c16b;border-radius:22px;font-size:14px;color:#ffe9be;display:none;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px #0009}
+#vn{position:fixed;left:3%;right:3%;bottom:2%;background:rgba(20,15,26,.96);border:1px solid #a88356;border-radius:10px;padding:12px 14px;display:none;font-size:15px;line-height:1.5;max-height:74vh;overflow:auto;box-shadow:0 8px 30px #000c;z-index:18}
+#vn .row{display:flex;gap:12px;align-items:flex-start}
+#pt{width:76px;height:76px;border:1px solid #8c6c46;border-radius:6px;flex:none;image-rendering:pixelated}
+#vn .hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+#vn b{color:#ffd27d;font-size:16px}
+.mini-btn{background:#2d2238;color:#f5dec0;border:1px solid #7d6040;padding:4px 9px;border-radius:5px;font-size:12px;cursor:pointer}
+.mini-btn:hover{background:#3d2f4c}
+#als{font-size:16px;color:#fff8eb;margin-bottom:4px;min-height:2.4em}
+#tr{font-size:13px;color:#cbbba4;font-style:italic;background:#ffffff0a;border-left:2px solid #d49b4b;padding:5px 8px;margin:4px 0 8px;border-radius:0 4px 4px 0}
+#noteBox{font-size:12px;color:#9fd8c6;margin-bottom:6px}
+#vn .ch-btn{display:block;margin:6px 0 0;background:#261e30;color:#fff6e6;border:1px solid #7a5e3e;padding:9px 11px;width:100%;text-align:left;font-size:14px;cursor:pointer;border-radius:6px;transition:background .15s}
+#vn .ch-btn:hover{background:#382b46;border-color:#d9a45b}
+#vn .ch-btn small{display:block;color:#c7b69e;font-size:12px;margin-top:2px}
+#ph{position:fixed;right:2%;top:58px;width:min(390px,95vw);background:#17121ef7;border:2px solid #9c794e;border-radius:14px;padding:12px;display:none;font-size:13px;line-height:1.45;max-height:82vh;overflow:auto;box-shadow:0 10px 30px #000c;z-index:22}
+#ph button{background:#2a2136;color:#f7ead6;border:1px solid #785c3d;margin:3px 2px;padding:6px 9px;cursor:pointer;border-radius:5px;font-size:12px}
+#ph button.act{background:#6b4623;border-color:#f2be6b;color:#fff}
+.card{border:1px solid #49384d;background:#ffffff07;border-radius:8px;padding:8px;margin:6px 0}
+.cat-tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border-radius:4px;background:#3a2838;color:#f3c478;margin-bottom:3px}
+#btns{position:fixed;right:12px;bottom:12px;display:flex;gap:8px;z-index:10}
+#btns button{width:48px;height:48px;border-radius:50%;background:#1e1726cc;color:#ffe9c2;border:1px solid #9c794e;font-size:18px;cursor:pointer}
+#joy{position:fixed;display:none;width:100px;height:100px;border-radius:50%;border:2px solid #ffe6b866;background:#ffe6b81a;pointer-events:none}
+#knob{position:absolute;left:30px;top:30px;width:40px;height:40px;border-radius:50%;background:#ffe6b877}
+#ov{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,#24192ef2,#0d0a12fa);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;line-height:1.55;z-index:30;overflow:auto}
+#ov h1{font-family:Georgia,serif;font-weight:400;letter-spacing:.12em;margin:.1em 0;color:#ffd88c;font-size:32px}
+#ov h2{font-weight:300;margin:0 0 8px;color:#e5d4bc;font-size:16px}
+.setup-box{background:#1b1424;border:1px solid #8a6a45;border-radius:12px;padding:12px 16px;max-width:500px;width:100%;margin:8px 0;text-align:left}
+.setup-row{margin:8px 0}
+.setup-row label{display:block;font-size:11px;color:#d6c3a8;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.pill-grp{display:flex;gap:6px;flex-wrap:wrap}
+.pill{flex:1;min-width:105px;padding:7px 9px;border-radius:8px;border:1px solid #6e5438;background:#261d32;color:#f3e6d0;cursor:pointer;font-size:12px;text-align:center}
+.pill.sel{background:#6b4420;border-color:#ffcf78;color:#fff;font-weight:600}
+#startBtn{margin-top:10px;padding:11px 28px;border-radius:24px;border:1px solid #ffd484;background:#7a4b20;color:#fff9ed;font-size:16px;font-weight:600;cursor:pointer;letter-spacing:.04em}
+#startBtn:hover{background:#945b27}
+#fade{position:fixed;inset:0;background:#09070d;opacity:0;pointer-events:none;transition:opacity .35s;z-index:25}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="dith"></div>
+
+<div id="top">
+  <div>
+    <div id="place">Ìm Dìrfel · Village d'Alsace</div>
+    <div id="sub">Promenade libre · Parlez aux habitants</div>
+  </div>
+  <div id="topRight">
+    <div class="hud-pill" id="timePill" title="Changer moment / Time of day">🌇 Crépuscule</div>
+    <div class="hud-pill" id="weathPill" title="Changer météo / Weather">☀️ Clair</div>
+    <div class="hud-pill" id="badge" onclick="toggleNotebook()">Bas-Rhin · FR</div>
+  </div>
+</div>
+
+<div id="mono"></div>
+<div id="tip"></div>
+<div id="vn"></div>
+
+<div id="ph">
+  <div id="phh" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"></div>
+  <div id="phtabs" style="display:flex;flex-wrap:wrap;margin-bottom:6px"></div>
+  <div id="phb"></div>
+</div>
+
+<div id="joy"><div id="knob"></div></div>
+<div id="btns">
+  <button id="bR" title="Marcher vite / Run">&#127939;</button>
+  <button id="bM" title="Son / Mute">&#128266;</button>
+  <button id="bP" title="Carnet / Phrasebook [P]">&#128214;</button>
+  <button id="bE" title="Parler / Interact [E]">E</button>
+</div>
+<div id="fade"></div>
+
+<div id="ov">
+  <h1>Ìm Dìrfel</h1>
+  <h2>Flânerie en Alsace · Strolling Through Alsace</h2>
+  <p style="max-width:540px;font-size:13px;color:#e4d6c2;margin:2px 0 6px">
+    Ruelles pavées, maisons à colombages en encorbellement, vignes et crêtes des Vosges. Entrez à la <b>Winstub</b>, à la <b>Boulangerie</b> ou à la <b>Cave viticole</b>, discutez avec les habitants et apprenez l'alsacien à votre rythme.<br>
+    <span style="opacity:.8;font-size:12px">Cobbled lanes, overhanging half-timbered houses, vineyards &amp; the Vosges hills. Step inside the Winstub, Bakery, or Wine Cellar, chat with villagers, and learn Alsatian at your own pace.</span>
+  </p>
+
+  <div class="setup-box">
+    <div class="setup-row">
+      <label>Langue d'interface &amp; traduction / Base Language</label>
+      <div class="pill-grp" id="langPills">
+        <div class="pill sel" data-v="fr">🇫🇷 Français</div>
+        <div class="pill" data-v="en">🇬🇧 English</div>
+      </div>
+    </div>
+    <div class="setup-row">
+      <label>Variante d'alsacien / Alsatian Dialect</label>
+      <div class="pill-grp" id="dialPills">
+        <div class="pill sel" data-v="bas">Bas-Rhin (Nord / Strasbourg)</div>
+        <div class="pill" data-v="haut">Haut-Rhin (Sud / Mulhouse)</div>
+      </div>
+    </div>
+    <div class="setup-row">
+      <label>Ambiance &amp; Météo / Time &amp; Weather</label>
+      <div class="pill-grp" id="timePills">
+        <div class="pill" data-v="day">☀️ Jour / Day</div>
+        <div class="pill sel" data-v="dusk">🌇 Crépuscule / Dusk</div>
+        <div class="pill" data-v="night">🌙 Nuit / Night</div>
+      </div>
+      <div class="pill-grp" id="weathPills" style="margin-top:6px">
+        <div class="pill sel" data-v="clear">✨ Clair / Clear</div>
+        <div class="pill" data-v="rain">🌧️ Pluie / Rain</div>
+        <div class="pill" data-v="snow">❄️ Neige / Snow</div>
+      </div>
+    </div>
+  </div>
+
+  <button id="startBtn">Commencer la balade · Begin</button>
+  <p style="font-size:12px;opacity:.75;margin-top:8px">
+    Déplacement : ZQSD / WASD / Flèches · Regarder : Souris (clic) ou glisser · Parler : E · Carnet : P · Son : M
+  </p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),
+      rr=(a,b)=>a+Math.random()*(b-a),
+      cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+let sd=23;
+const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+
+// ===== STATE =====
+const S={
+  lang:'fr',       // 'fr' | 'en'
+  dial:'bas',      // 'bas' | 'haut'
+  time:'dusk',     // 'day' | 'dusk' | 'night'
+  weather:'clear', // 'clear' | 'rain' | 'snow'
+  showTr:true,
+  compare:false,
+  in:null,         // null | 'winstub' | 'bakery' | 'cellar'
+  vn:0,
+  ph:0,
+  tab:0,
+  go:0,
+  back:null,
+  learned:new Set(['greet_evening','walk_stroll','weather_calm']),
+  flags:{}
+};
+
+// ===== UI TRANSLATIONS =====
+const UI={
+  fr:{
+    villageName:"Ìm Dìrfel · Ruelle du Village",
+    villageSub:"Winstub, Boulangerie, Cave viticole & Vignes des Vosges",
+    winstubName:"Winstub « Zùm Storch » · Flammeküeche",
+    winstubSub:"Four à bois, musique de taverne et discussions",
+    bakeryName:"Bäckerei « Zùm Kùgelhopf » · Boulangerie",
+    bakerySub:"Kougelhopf dorés, bretzels et gourmandises",
+    cellarName:"Wìnkeller « Rìesling » · Cave Viticole",
+    cellarSub:"Fûts de chêne, cépages d'Alsace et dégustation",
+    enterWinstub:"Entrer : Winstub (Flammeküeche)",
+    enterBakery:"Entrer : Boulangerie (Bäckerei)",
+    enterCellar:"Entrer : Cave viticole (Wìnkeller)",
+    exitDoor:"Sortir dans la ruelle",
+    showTr:"Afficher traduction",
+    hideTr:"Masquer traduction",
+    continue:"Continuer",
+    leave:"À plus tard (Fermer)",
+    nbTitle:"Carnet d'alsacien",
+    tabPhrases:"Phrases",
+    tabMap:"Plan",
+    tabSet:"Réglages & Météo",
+    compareBtn:"Comparer Bas-Rhin / Haut-Rhin",
+    learnedCount:(n,t)=>`${n} / ${t} expressions découvertes`,
+    dialectNote:"Note : l'alsacien varie selon les vallées. Ces phrases ancrent les formes du Nord (Bas-Rhin) et du Sud (Haut-Rhin) avec traduction FR/EN.",
+    mapYou:"Vous êtes ici",
+    mapWinstub:"Winstub (Flammeküeche)",
+    mapBakery:"Boulangerie (Bäckerei)",
+    mapCellar:"Cave viticole (Wìnkeller)",
+    mapFountain:"Fontaine (Brunnen)",
+    mapOverlook:"Vignes & Vosges",
+    setLang:"Langue d'interface & traduction",
+    setDial:"Variante d'alsacien",
+    setTime:"Moment de la journée",
+    setWeather:"Météo du village",
+    setAutoTr:"Traduction visible par défaut",
+    setAudio:"Musique & ambiance sonore",
+    on:"Activé",
+    off:"Désactivé",
+    timeLbl:{day:"☀️ Jour",dusk:"🌇 Crépuscule",night:"🌙 Nuit"},
+    weathLbl:{clear:"✨ Clair",rain:"🌧️ Pluie",snow:"❄️ Neige"},
+    cats:{greet:"Salutations",food:"Flammeküeche & Boulangerie",wine:"Vignes & Cave",village:"Village & Météo",chat:"Discussion & Musique"}
+  },
+  en:{
+    villageName:"Ìm Dìrfel · Village Lane",
+    villageSub:"Winstub, Bakery, Wine Cellar & Vosges Vineyards",
+    winstubName:"Winstub 'Zùm Storch' · Flammekueche",
+    winstubSub:"Wood-fired oven, tavern music & local chat",
+    bakeryName:"Bäckerei 'Zùm Kùgelhopf' · Bakery",
+    bakerySub:"Golden kougelhopf, pretzels & pastries",
+    cellarName:"Wìnkeller 'Rìesling' · Wine Cellar",
+    cellarSub:"Oak barrels, Alsace grape varieties & tasting",
+    enterWinstub:"Enter: Winstub (Flammekueche)",
+    enterBakery:"Enter: Bakery (Bäckerei)",
+    enterCellar:"Enter: Wine Cellar (Wìnkeller)",
+    exitDoor:"Step outside to the lane",
+    showTr:"Show translation",
+    hideTr:"Hide translation",
+    continue:"Continue",
+    leave:"See you later (Close)",
+    nbTitle:"Alsatian Phrasebook",
+    tabPhrases:"Phrases",
+    tabMap:"Map",
+    tabSet:"Settings & Weather",
+    compareBtn:"Compare Bas-Rhin / Haut-Rhin",
+    learnedCount:(n,t)=>`${n} / ${t} phrases discovered`,
+    dialectNote:"Note: Alsatian varies across valleys. These phrases anchor Northern (Bas-Rhin) and Southern (Haut-Rhin) forms with FR/EN translations.",
+    mapYou:"You are here",
+    mapWinstub:"Winstub (Flammekueche)",
+    mapBakery:"Bakery (Bäckerei)",
+    mapCellar:"Wine Cellar (Wìnkeller)",
+    mapFountain:"Fountain (Brunnen)",
+    mapOverlook:"Vineyards & Vosges",
+    setLang:"Interface & Translation Language",
+    setDial:"Alsatian Dialect Variant",
+    setTime:"Time of Day",
+    setWeather:"Village Weather",
+    setAutoTr:"Show translations by default",
+    setAudio:"Music & Ambient Sound",
+    on:"On",
+    off:"Off",
+    timeLbl:{day:"☀️ Day",dusk:"🌇 Dusk",night:"🌙 Night"},
+    weathLbl:{clear:"✨ Clear",rain:"🌧️ Rain",snow:"❄️ Snow"},
+    cats:{greet:"Greetings",food:"Flammekueche & Bakery",wine:"Vineyards & Cellar",village:"Village & Weather",chat:"Small Talk & Music"}
+  }
+};
+const tUI=k=>UI[S.lang][k];
+
+// ===== ALSATIAN PHRASE DICTIONARY (BAS-RHIN & HAUT-RHIN) =====
+const PHRASES={
+  greet_evening:{
+    cat:'greet',
+    bas:"Güete Owe! Kumm rin, s'ìsch warm do.",
+    haut:"Güeta Owa! Kumm ine, s'ìsch warm do.",
+    fr:"Bonsoir ! Entre, il fait chaud ici.",
+    en:"Good evening! Come in, it's warm in here.",
+    note:{fr:"« Owe » (Nord) vs « Owa » (Sud) : terminaison typique entre Bas-Rhin et Haut-Rhin.",en:"'Owe' (North) vs 'Owa' (South): classic vowel ending shift between Bas-Rhin and Haut-Rhin."}
+  },
+  greet_day:{
+    cat:'greet',
+    bas:"Güete Dàà! Scheen, dass dü verbikùmmsch.",
+    haut:"Güata Tàg! Scheen, dàss dü verbikùmmsch.",
+    fr:"Bonjour ! Content que tu passes par ici.",
+    en:"Hello! Nice that you stopped by.",
+    note:{fr:"« Güete Dàà » (Bas-Rhin) vs « Güata Tàg » (Haut-Rhin).",en:"'Güete Dàà' (Bas-Rhin) vs 'Güata Tàg' (Haut-Rhin)."}
+  },
+  greet_reply:{
+    cat:'greet',
+    bas:"Merci vìelmols! S'ìsch gànz gemüetlich bi eich.",
+    haut:"Merci vìelmols! S'ìsch gànz gmiatlich bi eich.",
+    fr:"Merci beaucoup ! C'est très chaleureux chez vous.",
+    en:"Thank you very much! It's very cozy here.",
+    note:{fr:"« Gemüetlich / gmiatlich » évoque une atmosphère conviviale et douillette.",en:"'Gemüetlich / gmiatlich' describes a warm, cozy, welcoming atmosphere."}
+  },
+  how_are_you:{
+    cat:'chat',
+    bas:"Wie geht's? Bìsch dü zum erschte Mol ìm Dìrfel?",
+    haut:"Wia geht's? Bìsch dü z'erscht Mol ìm Dìrfel?",
+    fr:"Comment ça va ? C'est la première fois que tu viens au village ?",
+    en:"How are you? Is it your first time in the village?",
+    note:{fr:"« Ìm Dìrfel » = au petit village (diminutif affectueux de « Dorf »).",en:"'Ìm Dìrfel' = in the little village (affectionate diminutive of 'Dorf')."}
+  },
+  walk_stroll:{
+    cat:'chat',
+    bas:"Mir geht's güet. Ìch spàzier numme e bìssel dùrch d'Gàss.",
+    haut:"Mir geht's güat. Ìch spàziar numma a bìssel dùrch d'Gàss.",
+    fr:"Ça va bien. Je me promène juste un peu dans la ruelle.",
+    en:"I'm doing well. I'm just taking a little stroll down the lane.",
+    note:{fr:"« D'Gàss » = la ruelle du village.",en:"'D'Gàss' = the village lane."}
+  },
+  order_trad:{
+    cat:'food',
+    bas:"Ìch hätt gärn e Flammeküeche mìt Zìwwele un Speck, bìtte.",
+    haut:"Ìch hätt gärn a Flammeküacha mìt Zìwwala un Speck, bìtta.",
+    fr:"Je voudrais une tarte flambée aux oignons et au lard, s'il vous plaît.",
+    en:"I'd like a Flammekueche with onions and bacon, please.",
+    note:{fr:"« Zìwwele » = oignons, « Speck » = lardons fumés.",en:"'Zìwwele' = onions, 'Speck' = smoked bacon."}
+  },
+  order_cheese:{
+    cat:'food',
+    bas:"Ìch nìmm eini mìt Bìbbeleskäs un Krütter, bìtte.",
+    haut:"Ìch nìmm aina mìt Bìbbeleskäs un Krütter, bìtta.",
+    fr:"J'en prends une au fromage blanc et aux herbes, s'il vous plaît.",
+    en:"I'll take one with fromage blanc and herbs, please.",
+    note:{fr:"« Bìbbeleskäs » = fromage blanc frais alsacien.",en:"'Bìbbeleskäs' = fresh Alsatian curd cheese."}
+  },
+  order_drink:{
+    cat:'food',
+    bas:"Un e Glàs Àpfelsàft derzüe, bìtte.",
+    haut:"Un a Glàs Àpfelsàft derzüa, bìtta.",
+    fr:"Et un verre de jus de pomme avec ceci, s'il vous plaît.",
+    en:"And a glass of apple juice with that, please.",
+    note:{fr:"« Àpfelsàft » = jus de pomme.",en:"'Àpfelsàft' = apple juice."}
+  },
+  food_delicious:{
+    cat:'food',
+    bas:"S'ìsch güet! Rìchtig knùschprig üss-em Ofe.",
+    haut:"S'ìsch güat! Rìchtig knùschprig üss-em Ofa.",
+    fr:"C'est délicieux ! Vraiment croustillant au sortir du four.",
+    en:"It's delicious! Really crispy straight from the oven.",
+    note:{fr:"« Knùschprig » = croustillant.",en:"'Knùschprig' = crispy."}
+  },
+  bakery_welcome:{
+    cat:'food',
+    bas:"Bìtte scheen! D'Kougelhopf sin gràd frìsch gebàche.",
+    haut:"Bìtta scheen! D'Kougelhopf sìnn gràd frìsch gebàcha.",
+    fr:"Je vous en prie ! Les kougelhopfs viennent tout juste d'être cuits.",
+    en:"You're welcome! The kougelhopfs were just freshly baked.",
+    note:{fr:"« Frìsch gebàche » = fraîchement cuit au four.",en:"'Frìsch gebàche' = freshly baked."}
+  },
+  kougelhopf:{
+    cat:'food',
+    bas:"E Stìckel Kougelhopf un e Brätzel, bìtte!",
+    haut:"A Stìckla Kougelhopf un a Brätzel, bìtta!",
+    fr:"Un morceau de kougelhopf et un bretzel, s'il vous plaît !",
+    en:"A slice of kougelhopf and a pretzel, please!",
+    note:{fr:"« Brätzel » = bretzel ; « Stìckel / Stìckla » = petit morceau.",en:"'Brätzel' = pretzel; 'Stìckel / Stìckla' = small piece."}
+  },
+  ask_price:{
+    cat:'village',
+    bas:"Wàs koschtet dàs? Vìele Dànk!",
+    haut:"Wàs koschtet dàs? Vìela Dànk!",
+    fr:"Combien ça coûte ? Merci beaucoup !",
+    en:"How much does that cost? Thank you very much!",
+    note:{fr:"« Wàs koschtet dàs? » = Combien cela coûte-t-il ?",en:"'Wàs koschtet dàs?' = How much does that cost?"}
+  },
+  wine_welcome:{
+    cat:'wine',
+    bas:"S'Glaasel ìsch voll! Möchsch Rìesling oder Gewürztràminer?",
+    haut:"S'Glaasla ìsch voll! Wìtt Rìesling oder Gewürztràminer?",
+    fr:"Le petit verre est prêt ! Veux-tu du Riesling ou du Gewurztraminer ?",
+    en:"The tasting glass is ready! Would you like Riesling or Gewurztraminer?",
+    note:{fr:"« Glaasel / Glaasla » = petit verre de dégustation.",en:"'Glaasel / Glaasla' = small tasting glass."}
+  },
+  wine_taste:{
+    cat:'wine',
+    bas:"E Glàs Rìesling zum Versüeche, bìtte. S'Gsùndheit!",
+    haut:"A Glàs Rìesling zum Versüacha, bìtta. S'Gsùndheit!",
+    fr:"Un verre de Riesling pour goûter, s'il vous plaît. Santé !",
+    en:"A glass of Riesling to taste, please. Cheers!",
+    note:{fr:"« S'Gsùndheit! » = À votre santé !",en:"'S'Gsùndheit!' = To your health / Cheers!"}
+  },
+  wine_vineyard:{
+    cat:'wine',
+    bas:"D'Räwe wàchse güet àn de Vogese-Häng.",
+    haut:"D'Räwa wàchsa güat àn da Vogesa-Häng.",
+    fr:"Les vignes poussent bien sur les coteaux des Vosges.",
+    en:"The vines grow well on the slopes of the Vosges.",
+    note:{fr:"« D'Räwe / D'Räwa » = les vignes.",en:"'D'Räwe / D'Räwa' = the grapevines."}
+  },
+  music_nice:{
+    cat:'chat',
+    bas:"D'Müsik do ìsch awer scheen!",
+    haut:"D'Müsik do ìsch awer scheen!",
+    fr:"La musique ici est vraiment belle !",
+    en:"The music in here is really lovely!",
+    note:{fr:"« Scheen » = beau / joli.",en:"'Scheen' = lovely / pretty."}
+  },
+  music_song:{
+    cat:'chat',
+    bas:"Wàs fer e Lied ìsch dàs? Es gefàllt mir.",
+    haut:"Wàs fer a Liad ìsch dàs? Es gfàllt mer.",
+    fr:"Quelle est cette chanson ? Elle me plaît.",
+    en:"What song is this? I really like it.",
+    note:{fr:"« Lied / Liad » = chanson.",en:"'Lied / Liad' = song."}
+  },
+  weather_calm:{
+    cat:'village',
+    bas:"S'ìsch e rüehjiger Dàà ìm Dìrfel.",
+    haut:"S'ìsch a rüahjiger Tàg ìm Dìrfel.",
+    fr:"C'est une journée paisible au village.",
+    en:"It's a peaceful day in the village.",
+    note:{fr:"« Rüehjig / rüahjig » = calme, tranquille.",en:"'Rüehjig / rüahjig' = calm, peaceful."}
+  },
+  weather_rain:{
+    cat:'village',
+    bas:"S'rähjt e bìssel, àwer unter de Dächer blìebt m'r trucke.",
+    haut:"S'rähjt a bìssel, àwer unter da Dächer bliibt m'r trucka.",
+    fr:"Il pleut un peu, mais sous les avant-toits on reste au sec.",
+    en:"It's raining a bit, but under the overhanging roofs you stay dry.",
+    note:{fr:"« S'rähjt » = il pleut ; « trucke / trucka » = au sec.",en:"'S'rähjt' = it's raining; 'trucke / trucka' = dry."}
+  },
+  weather_snow:{
+    cat:'village',
+    bas:"Luej, s'schneit! D'Dächer wärde gànz wiss.",
+    haut:"Luag, s'schneit! D'Dächer wärda gànz wiiss.",
+    fr:"Regarde, il neige ! Les toits deviennent tout blancs.",
+    en:"Look, it's snowing! The roofs are turning all white.",
+    note:{fr:"« S'schneit » = il neige ; « wiss / wiiss » = blanc.",en:"'S'schneit' = it's snowing; 'wiss / wiiss' = white."}
+  },
+  where_winstub:{
+    cat:'village',
+    bas:"Wùhr ìsch d'Wìnstub? Ìch hàb Hunger.",
+    haut:"Wùhr ìsch d'Wìnstub? Ìch hàb Hunger.",
+    fr:"Où est la winstub ? J'ai faim.",
+    en:"Where is the winstub? I'm hungry.",
+    note:{fr:"« Wùhr » = où.",en:"'Wùhr' = where."}
+  },
+  straight_ahead:{
+    cat:'village',
+    bas:"Gàng gràd üss, glei näwe-n-em Brunne!",
+    haut:"Gàng gràd üss, gli näwa-n-em Brunna!",
+    fr:"Va tout droit, juste à côté de la fontaine !",
+    en:"Go straight ahead, right next to the fountain!",
+    note:{fr:"« Brunne / Brunna » = fontaine.",en:"'Brunne / Brunna' = fountain."}
+  },
+  mountains_clear:{
+    cat:'village',
+    bas:"D'Bärje sin hìtt so klàr.",
+    haut:"D'Bärja sìnn hìtt so klàr.",
+    fr:"Les montagnes sont si claires aujourd'hui.",
+    en:"The mountains are so clear today.",
+    note:{fr:"« D'Bärje / D'Bärja » = les montagnes.",en:"'D'Bärje / D'Bärja' = the mountains."}
+  },
+  goodbye:{
+    cat:'greet',
+    bas:"Àdjee un màch's güet! Bìs speter.",
+    haut:"Àdjee un màch's güat! Bìs speter.",
+    fr:"Au revoir et prends soin de toi ! À plus tard.",
+    en:"Goodbye and take care! See you later.",
+    note:{fr:"« Àdjee » = au revoir (amical).",en:"'Àdjee' = friendly goodbye."}
+  }
+};
+
+function learn(id){if(id && PHRASES[id])S.learned.add(id);}
+function pAls(id,d){const p=PHRASES[id];return p?p[d||S.dial]:'';}
+function pTr(id,l){const p=PHRASES[id];return p?p[l||S.lang]:'';}
+
+// ===== STARTUP PILLS & HUD SWITCHERS =====
+function bindPills(grpId,key){
+  document.querySelectorAll(`#${grpId} .pill`).forEach(el=>{
+    el.onclick=()=>{
+      document.querySelectorAll(`#${grpId} .pill`).forEach(x=>x.classList.remove('sel'));
+      el.classList.add('sel');
+      S[key]=el.dataset.v;
+      updateTopUI();
+      applyEnvironment();
+    };
+  });
+}
+bindPills('langPills','lang');
+bindPills('dialPills','dial');
+bindPills('timePills','time');
+bindPills('weathPills','weather');
+
+$('timePill').onclick=()=>{
+  const order=['day','dusk','night'];
+  S.time=order[(order.indexOf(S.time)+1)%order.length];
+  updateTopUI();applyEnvironment();
+};
+$('weathPill').onclick=()=>{
+  const order=['clear','rain','snow'];
+  S.weather=order[(order.indexOf(S.weather)+1)%order.length];
+  updateTopUI();applyEnvironment();
+};
+
+function updateTopUI(){
+  const titleMap={winstub:'winstubName',bakery:'bakeryName',cellar:'cellarName'};
+  const subMap={winstub:'winstubSub',bakery:'bakerySub',cellar:'cellarSub'};
+  $('place').textContent = S.in ? tUI(titleMap[S.in]) : tUI('villageName');
+  $('sub').textContent = S.in ? tUI(subMap[S.in]) : tUI('villageSub');
+  $('badge').textContent = `${S.dial==='bas'?'Bas-Rhin':'Haut-Rhin'} · ${S.lang.toUpperCase()}`;
+  $('timePill').textContent = tUI('timeLbl')[S.time];
+  $('weathPill').textContent = tUI('weathLbl')[S.weather];
+}
+
+// ===== THREE.JS SETUP (HIGHER DETAIL) =====
+const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true}),
+      sc=new THREE.Scene(),
+      cam=new THREE.PerspectiveCamera(65,16/9,.1,420);
+cam.rotation.order='YXZ';
+
+function rs(){
+  const a=innerWidth/innerHeight;
+  const h=Math.min(720,Math.max(520,innerHeight));
+  R.setSize(Math.round(h*a),h,false);
+  cam.aspect=a;
+  cam.fov=a<1?82:65;
+  cam.updateProjectionMatrix();
+}
+addEventListener('resize',rs);
+rs();
+
+const hemi=new THREE.HemisphereLight(0xfff0d8,0x4a4254,1.0),
+      sunL=new THREE.DirectionalLight(0xffcf88,.95),
+      plight=new THREE.PointLight(0xffcf88,.6,15);
+sunL.position.set(-45,60,-85);
+sc.add(hemi,sunL,plight);
+
+const UB=new THREE.BoxGeometry(1,1,1),
+      UP=new THREE.PlaneGeometry(1,1),
+      UC=new THREE.CylinderGeometry(.5,.5,1,14);
+const Mb=(c,o)=>new THREE.MeshBasicMaterial(Object.assign({color:c},o||{})),
+      Ml=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{}));
+
+const W=new THREE.Group();
+sc.add(W);
+
+const bx=(w,h,d,m,x,y,z,g,geo)=>{
+  const o=new THREE.Mesh(geo||UB,m);
+  o.scale.set(w,h,d);
+  o.position.set(x,y,z);
+  (g||W).add(o);
+  return o;
+};
+
+function cv(w,h,f,nr){
+  const c=document.createElement('canvas');
+  c.width=w;c.height=h;
+  f(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);
+  t.magFilter=THREE.LinearFilter;
+  t.minFilter=THREE.LinearMipmapLinearFilter;
+  if(!nr)t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  return t;
+}
+
+const glowT=cv(64,64,g=>{
+  const r=g.createRadialGradient(32,32,0,32,32,32);
+  r.addColorStop(0,'#fff');r.addColorStop(1,'#0000');
+  g.fillStyle=r;g.fillRect(0,0,64,64);
+},1);
+
+const glow=(c,w,h,x,y,z,ry,g,o)=>{
+  const m=new THREE.Mesh(UP,Mb(c,{map:glowT,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:o||.45,side:THREE.DoubleSide}));
+  m.scale.set(w,h,1);m.position.set(x,y,z);m.rotation.y=ry||0;
+  (g||W).add(m);
+  return m;
+};
+
+const signTex=(txt,bg,fg)=>cv(320,72,(g,w,h)=>{
+  g.fillStyle=bg;g.fillRect(0,0,w,h);
+  g.strokeStyle=fg;g.lineWidth=4;g.strokeRect(5,5,w-10,h-10);
+  g.fillStyle=fg;g.font='bold 28px Georgia,serif';
+  g.textAlign='center';g.textBaseline='middle';
+  g.fillText(txt,w/2,h/2+1,w-22);
+},1);
+
+// ===== AUTHENTIC ALSATIAN TEXTURES =====
+// Ground floor stone/plaster texture
+const stoneBaseT=cv(256,128,(g,w,h)=>{
+  g.fillStyle='#dfd5c5';g.fillRect(0,0,w,h);
+  for(let i=0;i<300;i++){
+    g.fillStyle=rnd()<.5?'rgba(255,255,255,.12)':'rgba(90,75,60,.08)';
+    g.fillRect(rnd()*w,rnd()*h,4,3);
+  }
+  // Corner quoins & stone plinth
+  g.fillStyle='#b8ad9e';g.fillRect(0,h-22,w,22);
+  for(let x=0;x<w;x+=24){
+    g.strokeStyle='#998e80';g.lineWidth=2;g.strokeRect(x,h-22,24,22);
+  }
+},1);
+
+// Irregular half-timbered upper-floor facade (colombage)
+function colombageTex(wallCol,timberCol,pattern){
+  return cv(256,256,(g,w,h)=>{
+    g.fillStyle=wallCol;g.fillRect(0,0,w,h);
+    for(let i=0;i<320;i++){
+      g.fillStyle=rnd()<.5?'rgba(255,255,255,.08)':'rgba(40,25,15,.06)';
+      g.fillRect(rnd()*w,rnd()*h,4,4);
+    }
+    g.fillStyle=timberCol;
+    g.strokeStyle=timberCol;
+    // Horizontal girts
+    [0,122,246].forEach(y=>g.fillRect(0,y,w,10));
+    // Vertical posts (irregular spacing for authenticity)
+    const cols=pattern%2===0?[0,78,168,246]:[0,62,126,190,246];
+    cols.forEach(x=>g.fillRect(x,0,10,h));
+
+    // Diagonal & diamond St. Andrew's cross braces
+    g.lineWidth=7;
+    const drawBrace=(x1,y1,x2,y2)=>{g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
+    for(let r=0;r<2;r++){
+      const y0=r*124+10, y1=(r+1)*124;
+      drawBrace(cols[0]+8,y0,cols[1],y1);
+      drawBrace(cols[1],y0,cols[0]+8,y1);
+      const last=cols[cols.length-1], prev=cols[cols.length-2];
+      drawBrace(prev+8,y0,last,y1);
+      drawBrace(last,y0,prev+8,y1);
+    }
+
+    // Windows with shutters, mullions & lush geranium boxes
+    const winX=pattern%2===0?[96]:[76,142];
+    [26,148].forEach(wy=>{
+      winX.forEach(wx=>{
+        const ww=48, wh=56;
+        // Shutters
+        g.fillStyle=pattern%3===0?'#3a5a3b':(pattern%3===1?'#6e322c':'#3b4f66');
+        g.fillRect(wx-13,wy,12,wh);
+        g.fillRect(wx+ww+1,wy,12,wh);
+        // Window frame & warm lit glass
+        g.fillStyle='#2a1d14';g.fillRect(wx-2,wy-2,ww+4,wh+4);
+        const grd=g.createLinearGradient(0,wy,0,wy+wh);
+        grd.addColorStop(0,'#ffe7a8');grd.addColorStop(1,'#e0a458');
+        g.fillStyle=grd;g.fillRect(wx,wy,ww,wh);
+        // Cross panes
+        g.fillStyle='#3d281a';
+        g.fillRect(wx+ww/2-1,wy,3,wh);
+        g.fillRect(wx,wy+wh/2-1,ww,3);
+        // Flower box + cascading geraniums
+        g.fillStyle='#5c361c';g.fillRect(wx-4,wy+wh+1,ww+8,9);
+        for(let k=0;k<11;k++){
+          g.fillStyle='#2c6e32';g.fillRect(wx-2+k*4.6,wy+wh-2,5,6);
+          g.fillStyle=k%2?'#e63956':'#ff708d';
+          g.fillRect(wx-1+k*4.6,wy+wh-5+(k%3)*2,4,5);
+        }
+      });
+    });
+  },1);
+}
+
+// Detailed cobblestone lane & curved village square texture
+function makeCobbleTex(wet){
+  return cv(1024,1024,(g,w,h)=>{
+    g.fillStyle=wet?'#2d3d28':'#455c3a';
+    g.fillRect(0,0,w,h);
+    // Meadow grass & vineyard rows on sides
+    for(let i=0;i<2400;i++){
+      g.fillStyle=rnd()<.5?(wet?'#364a30':'#526e45'):(wet?'#243320':'#394d30');
+      g.fillRect(rnd()*w,rnd()*h,3,4);
+    }
+    // Winding cobblestone lane path
+    const laneX=z=>512+Math.sin(z*0.0085)*58;
+    for(let y=0;y<h;y+=4){
+      const cx=laneX(y);
+      const halfW=112+Math.exp(-Math.pow((y-560)/130,2))*95; // widens at fountain square
+      g.fillStyle=wet?'#3a383c':'#666059';
+      g.fillRect(cx-halfW,y,halfW*2,5);
+    }
+    // Individual small rounded cobblestones + central drainage gutter
+    for(let y=0;y<h;y+=9){
+      const cx=laneX(y);
+      const halfW=108+Math.exp(-Math.pow((y-560)/130,2))*92;
+      for(let x=cx-halfW;x<cx+halfW;x+=11){
+        const ox=((y/9|0)%2)*5;
+        const distCenter=Math.abs((x+ox)-cx);
+        if(distCenter<6){
+          g.fillStyle=wet?'#23252b':'#4a4540'; // central gutter
+        }else{
+          const palette=wet?['#4c4c56','#3d3e47','#5a5b66','#34353d']:['#827b73','#6e6760','#918980','#5e5852'];
+          g.fillStyle=palette[((x|0)+(y|0))%4];
+        }
+        g.beginPath();
+        g.roundRect(x+ox,y,9,7,2);
+        g.fill();
+      }
+    }
+    if(wet){
+      // Warm lantern reflections on wet cobblestones
+      for(let i=0;i<45;i++){
+        const y=rnd()*h, cx=laneX(y)+rr(-60,60);
+        const gr=g.createLinearGradient(0,y,0,y+40);
+        gr.addColorStop(0,'rgba(255,205,120,0.28)');
+        gr.addColorStop(1,'rgba(255,205,120,0)');
+        g.fillStyle=gr;
+        g.fillRect(cx,y,8,40);
+      }
+    }
+  },1);
+}
+
+const cobbleDry=makeCobbleTex(false),
+      cobbleWet=makeCobbleTex(true),
+      groundMat=Ml(0xffffff,{map:cobbleDry});
+const ground=new THREE.Mesh(UP,groundMat);
+ground.rotation.x=-Math.PI/2;
+ground.scale.set(110,110,1);
+W.add(ground);
+
+// Sky & Sun/Moon
+const skyCanvas=document.createElement('canvas');skyCanvas.width=16;skyCanvas.height=256;
+const skyTex=new THREE.CanvasTexture(skyCanvas);
+const sky=new THREE.Mesh(new THREE.SphereGeometry(310,20,14),Mb(0xffffff,{map:skyTex,side:THREE.BackSide,fog:false}));
+sc.add(sky);
+
+const celDisc=new THREE.Mesh(UP,Mb(0xffe4a3,{map:glowT,transparent:true,fog:false,depthWrite:false}));
+celDisc.scale.set(52,52,1);
+sc.add(celDisc);
+
+// ===== VOSGES MOUNTAINS & VINEYARDS =====
+const snowCaps=[];
+function buildVosgesAndVines(){
+  const g=new THREE.Group();
+  // Vineyard slopes just past the village
+  for(let i=-6;i<=6;i++){
+    const hill=new THREE.Mesh(new THREE.SphereGeometry(22,16,12),Ml('#4e6b3b'));
+    hill.scale.set(1.8,.45,1.2);
+    hill.position.set(i*18,0,-46-(Math.abs(i)%2)*6);
+    g.add(hill);
+    // Vineyard rows
+    for(let r=-3;r<=3;r++){
+      bx(14,.35,.25,Ml('#365227'),i*18,3.2+r*.4,-39+r*1.5,g);
+    }
+  }
+  // Conifer trees along foothills
+  for(let i=0;i<36;i++){
+    const tx=rr(-65,65), tz=rr(-34,-54);
+    if(Math.abs(tx)<11 && tz>-38)continue;
+    const h=rr(3.5,6.2);
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(1.3,h,7),Ml('#243d29'));
+    cone.position.set(tx,h/2,tz);
+    g.add(cone);
+  }
+  // Layered Vosges mountain ridges ("Ballons")
+  const ridges=[
+    {z:-125,h:36,col:'#394769',spread:175},
+    {z:-98, h:26,col:'#4c5e78',spread:150},
+    {z:-74, h:18,col:'#526b5c',spread:130}
+  ];
+  ridges.forEach((L,li)=>{
+    for(let i=-8;i<=8;i++){
+      const r=17+(Math.abs(i*3+li)%6)*2.6;
+      const dome=new THREE.Mesh(new THREE.SphereGeometry(r,18,12),Ml(L.col));
+      dome.scale.set(1.85,L.h/r,1.15);
+      dome.position.set(i*(L.spread/8),0,L.z+((i%2)*5));
+      g.add(dome);
+    }
+  });
+  W.add(g);
+}
+buildVosgesAndVines();
+
+// ===== IRREGULAR OVERHANGING ALSATIAN HOUSES =====
+const XB=[],DR=[],INT=[],lanternLights=[];
+const PALETTES=[
+  ['#f2d59b','#472b18'], // golden ochre
+  ['#e6afa3','#3f2416'], // Alsace rose
+  ['#b7d1c6','#362214'], // sage green
+  ['#f5ecd8','#4a2e1a'], // warm cream
+  ['#c5cfe0','#34241c'], // Alsace blue-grey
+  ['#e8c48e','#422614']  // honey
+];
+
+// Helper: triangular gable prism so roofs look authentically Alsatian
+function makeGableMesh(w,h,d,mat){
+  const shape=new THREE.Shape();
+  shape.moveTo(-w/2,0);
+  shape.lineTo(w/2,0);
+  shape.lineTo(0,h);
+  shape.closePath();
+  const geo=new THREE.ExtrudeGeometry(shape,{depth:d,bevelEnabled:false});
+  geo.translate(0,0,-d/2);
+  return new THREE.Mesh(geo,mat);
+}
+
+function alsatianHouse(cx,cz,w,h,d,rotY,palIdx,opts){
+  opts=opts||{};
+  const g=new THREE.Group();
+  const pal=PALETTES[palIdx%PALETTES.length];
+
+  // 1. Stone / plaster ground floor (recessed slightly so upper floor overhangs!)
+  const gfH=2.6;
+  const gfMat=Ml(0xffffff,{map:stoneBaseT});
+  const gf=new THREE.Mesh(UB,gfMat);
+  gf.scale.set(w*.92,gfH,d*.88);
+  gf.position.set(0,gfH/2,-d*.04);
+  g.add(gf);
+
+  // Wooden corbel brackets supporting the overhang
+  const bracketMat=Ml('#422714');
+  for(let bxX=-w*.38;bxX<=w*.38;bxX+=w*.38){
+    bx(.18,.45,.55,bracketMat,bxX,gfH-.15,d*.44,g);
+  }
+
+  // 2. Overhanging half-timbered upper floors (encorbellement)
+  const upH=h-gfH;
+  const upTex=colombageTex(pal[0],pal[1],palIdx);
+  const upMat=Ml(0xffffff,{map:upTex});
+  const upper=new THREE.Mesh(UB,upMat);
+  upper.scale.set(w,upH,d);
+  upper.position.set(0,gfH+upH/2,0);
+  g.add(upper);
+
+  // Timber beam belt between floors
+  bx(w+.14,.22,d+.14,bracketMat,0,gfH,0,g);
+
+  // 3. Steep pitched triangular gable roof + snow cap
+  const roofH=opts.tallRoof?3.8:2.9;
+  const roofMat=Ml('#7a3326');
+  const gable=makeGableMesh(w+.35,roofH,d+.35,roofMat);
+  gable.position.set(0,h,0);
+  g.add(gable);
+
+  // Snow layer on roof (visible when snowing)
+  const snowRoof=makeGableMesh(w+.38,roofH*.28,d+.38,Ml('#f2f6ff'));
+  snowRoof.position.set(0,h+roofH*.74,0);
+  snowRoof.visible=false;
+  g.add(snowRoof);
+  snowCaps.push(snowRoof);
+
+  // Ground floor arched wooden door & shopfront window
+  const zf=d*.40+.03;
+  bx(1.25,2.1,.14,Ml('#4a2c18'),opts.doorX||0,1.05,zf,g);
+  // Warm ground-floor window
+  bx(1.5,1.25,.1,Mb('#ffe29c'),-(opts.doorX||0)+(opts.doorX?0:1.6),1.35,zf,g);
+
+  // Venue-specific signage & street furniture
+  if(opts.venue==='winstub'){
+    const sg=new THREE.Mesh(UP,Mb(0xffffff,{map:signTex('WINSTUB · ZÙM STORCH','#3b1d14','#ffd884')}));
+    sg.scale.set(4.4,1.0,1);sg.position.set(0,gfH+.45,d/2+.08);g.add(sg);
+    const mSg=new THREE.Mesh(UP,Mb(0xffffff,{map:signTex('FLAMMEKÜECHE','#1a291b','#ffe9b0')}));
+    mSg.scale.set(2.2,.6,1);mSg.position.set(-1.9,1.5,zf+.08);g.add(mSg);
+    glow('#ffbe66',5.2,3.8,0,1.8,d/2+.7,0,g,.45);
+    // Cafe terrace tables outside
+    [-1.8,2.0].forEach(tx=>{
+      bx(.95,.72,.95,Ml('#f2ece1'),tx,.36,d/2+1.2,g,UC);
+      bx(.12,.72,.12,Ml('#2b2623'),tx,.36,d/2+1.2,g);
+    });
+  }else if(opts.venue==='bakery'){
+    const sg=new THREE.Mesh(UP,Mb(0xffffff,{map:signTex('BÄCKEREI · KÙGELHOPF','#4a2b14','#ffe09e')}));
+    sg.scale.set(4.0,.9,1);sg.position.set(0,gfH+.45,d/2+.08);g.add(sg);
+    // Striped awning
+    bx(w*.85,.14,1.3,Ml('#b83b2b'),0,2.35,zf+.6,g);
+    glow('#ffd284',4.2,3.0,0,1.6,d/2+.6,0,g,.35);
+  }else if(opts.venue==='cellar'){
+    const sg=new THREE.Mesh(UP,Mb(0xffffff,{map:signTex('WÌNKELLER · RÌESLING','#29192e','#f5d08a')}));
+    sg.scale.set(4.0,.9,1);sg.position.set(0,gfH+.45,d/2+.08);g.add(sg);
+    // Wine barrels flanking the cellar door
+    [-1.5,1.5].forEach(bxX=>{
+      bx(.75,.95,.75,Ml('#5c381e'),bxX,.48,zf+.55,g,UC);
+    });
+    glow('#f5b86c',4.0,3.0,0,1.6,d/2+.6,0,g,.35);
+  }
+
+  g.position.set(cx,0,cz);
+  g.rotation.y=rotY;
+  W.add(g);
+
+  // Approximate bounding box for collision
+  const r=Math.max(w,d)*.46;
+  XB.push([cx-r,cz-r,cx+r,cz+r]);
+}
+
+// Irregular, closely-packed curving Alsatian street layout!
+// Left side houses (angled slightly along the curve)
+alsatianHouse(-8.8, 25.0, 6.8, 6.2, 6.4,  Math.PI/2 - 0.12, 0);
+alsatianHouse(-9.4, 17.5, 7.4, 6.8, 6.8,  Math.PI/2 + 0.08, 2, {venue:'bakery',tallRoof:true});
+alsatianHouse(-9.8,  9.2, 6.6, 5.8, 6.2,  Math.PI/2 - 0.06, 4);
+alsatianHouse(-9.5, -1.5, 7.6, 6.6, 6.6,  Math.PI/2 + 0.10, 1);
+alsatianHouse(-8.6,-10.0, 6.8, 6.0, 6.2,  Math.PI/2 - 0.14, 3);
+alsatianHouse(-8.0,-18.0, 6.5, 5.6, 6.0,  Math.PI/2 + 0.05, 5);
+
+// Right side houses (narrower street feel, varied angles)
+alsatianHouse( 8.6, 24.5, 6.6, 6.0, 6.2, -Math.PI/2 + 0.10, 3);
+alsatianHouse( 8.8, 16.5, 7.2, 6.4, 6.6, -Math.PI/2 - 0.08, 4, {venue:'cellar'});
+alsatianHouse( 9.2,  7.5, 8.4, 7.2, 7.2, -Math.PI/2 + 0.06, 1, {venue:'winstub',tallRoof:true});
+alsatianHouse( 9.4, -2.0, 6.8, 5.9, 6.2, -Math.PI/2 - 0.12, 0);
+alsatianHouse( 8.8,-10.5, 7.2, 6.5, 6.4, -Math.PI/2 + 0.09, 2);
+alsatianHouse( 8.2,-18.5, 6.6, 5.8, 6.0, -Math.PI/2 - 0.06, 5);
+
+// Door triggers for the 3 venues
+DR.push({x:5.3, z:7.5,  target:'winstub', label:()=>tUI('enterWinstub')});
+DR.push({x:-5.6,z:17.5, target:'bakery',  label:()=>tUI('enterBakery')});
+DR.push({x:5.2, z:16.5, target:'cellar',  label:()=>tUI('enterCellar')});
+
+// Village Fountain (Brunnen) in the widened square at (-2.4, 3.0)
+{
+  const fg=new THREE.Group();
+  bx(3.0,.72,3.0,Ml('#8d867e'),0,.36,0,fg,UC);
+  bx(2.5,.65,2.5,Mb('#4c89a8'),0,.40,0,fg,UC);
+  bx(.52,2.1,.52,Ml('#7d766e'),0,1.05,0,fg);
+  bx(.12,.12,.58,Ml('#c89d54'),0,1.52,.42,fg);
+  fg.position.set(-2.4,0,3.0);
+  W.add(fg);
+  XB.push([-3.9,1.5,-0.9,4.5]);
+}
+
+// Wooden bench & stone bollards (like in the reference photo!)
+bx(1.9,.44,.58,Ml('#6e4726'),-5.0,.22,5.6);
+XB.push([-6.0,5.2,-4.0,6.0]);
+[[-3.6,12.5],[3.4,-5.5],[-3.2,-13.5]].forEach(b=>{
+  bx(.32,.75,.32,Ml('#8a8279'),b[0],.38,b[1],W,UC);
+  XB.push([b[0]-.25,b[1]-.25,b[0]+.25,b[1]+.25]);
+});
+
+// Overlook wooden railing facing the vineyards & Vosges
+for(let x=-6.5;x<=6.5;x+=2.6)bx(.15,1.0,.15,Ml('#5c3c20'),x,.5,-24.5);
+bx(13.5,.11,.1,Ml('#5c3c20'),0,.9,-24.5);
+bx(13.5,.11,.1,Ml('#5c3c20'),0,.52,-24.5);
+XB.push([-7.0,-24.8,7.0,-24.2]);
+
+// Wrought-iron village lanterns
+[[-5.4,21],[5.2,20],[-5.6,11],[5.0,12],[-5.6,1],[5.2,-1],[-5.2,-12],[5.0,-13],[-4.8,-22],[4.8,-22]].forEach(p=>{
+  bx(.13,3.3,.13,Ml('#262220'),p[0],1.65,p[1]);
+  bx(.34,.40,.34,Mb('#ffd480'),p[0],3.4,p[1]);
+  const gl=glow('#ffbe66',2.8,2.8,p[0],3.4,p[1],0,W,.45);
+  lanternLights.push(gl);
+});
+
+// ===== WEATHER PARTICLES (RAIN & SNOW) =====
+const PN=1800, pPos=new Float32Array(PN*3);
+for(let i=0;i<PN;i++){
+  pPos[i*3]=rr(-22,22);
+  pPos[i*3+1]=rr(0,22);
+  pPos[i*3+2]=rr(-22,22);
+}
+const pGeo=new THREE.BufferGeometry();
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+const pMat=new THREE.PointsMaterial({color:0xdce8ff,size:.16,transparent:true,opacity:.75});
+const precip=new THREE.Points(pGeo,pMat);
+precip.frustumCulled=false;
+sc.add(precip);
+
+function applyEnvironment(){
+  const inside=!!S.in;
+  const g=skyCanvas.getContext('2d');
+  const grd=g.createLinearGradient(0,0,0,256);
+
+  if(S.time==='day'){
+    grd.addColorStop(0,'#3b78b8');
+    grd.addColorStop(.55,'#7eb6e6');
+    grd.addColorStop(.85,'#cbe4f7');
+    grd.addColorStop(1,'#eef6fc');
+    hemi.color.setHex(0xffffff);hemi.groundColor.setHex(0x6b705c);hemi.intensity=1.15;
+    sunL.color.setHex(0xfff5e0);sunL.intensity=1.05;
+    celDisc.material.color.setHex(0xfffbe0);
+  }else if(S.time==='dusk'){
+    grd.addColorStop(0,'#1f2852');
+    grd.addColorStop(.45,'#574d7a');
+    grd.addColorStop(.78,'#cf7c61');
+    grd.addColorStop(1,'#f7c87e');
+    hemi.color.setHex(0xffe4bd);hemi.groundColor.setHex(0x3e3547);hemi.intensity=.92;
+    sunL.color.setHex(0xffb56b);sunL.intensity=.85;
+    celDisc.material.color.setHex(0xffe09e);
+  }else{
+    grd.addColorStop(0,'#060814');
+    grd.addColorStop(.55,'#101633');
+    grd.addColorStop(.88,'#1d264a');
+    grd.addColorStop(1,'#2b355c');
+    hemi.color.setHex(0x6f86b8);hemi.groundColor.setHex(0x1b1924);hemi.intensity=.58;
+    sunL.color.setHex(0x8aa8e6);sunL.intensity=.35;
+    celDisc.material.color.setHex(0xf2f5ff);
+  }
+  g.fillStyle=grd;g.fillRect(0,0,16,256);
+  skyTex.needsUpdate=true;
+
+  // Lantern glow stronger at dusk & night
+  const lOp=S.time==='night'?.85:(S.time==='dusk'?.48:.12);
+  lanternLights.forEach(l=>l.material.opacity=lOp);
+
+  // Weather effects
+  groundMat.map=(S.weather==='rain')?cobbleWet:cobbleDry;
+  groundMat.color.setHex(S.weather==='snow'?0xeef3ff:0xffffff);
+  groundMat.needsUpdate=true;
+  snowCaps.forEach(s=>s.visible=(S.weather==='snow'));
+
+  precip.visible=(!inside && S.weather!=='clear');
+  if(S.weather==='rain'){
+    pMat.color.setHex(0xa8c6eb);pMat.size=.12;pMat.opacity=.65;
+  }else if(S.weather==='snow'){
+    pMat.color.setHex(0xffffff);pMat.size=.22;pMat.opacity=.88;
+  }
+}
+
+// ===== CHARACTERS (3D NPCs + STROLLING VILLAGERS) =====
+const faceT=cv(32,32,g=>{
+  g.fillStyle='#ecc7a3';g.fillRect(0,0,32,32);
+  g.fillStyle='#2a221d';g.fillRect(8,12,4,4);g.fillRect(20,12,4,4);
+  g.fillStyle='#b8685c';g.fillRect(12,21,8,2);
+},1);
+
+function person(o){
+  const g=new THREE.Group(),sk=o.skin||'#ecc7a3',top=o.top||'#4a607a',bot=o.bot||'#2c2a36';
+  g.userData.L=[-.11,.11].map(x=>{
+    const p=new THREE.Group();p.position.set(x,.82,0);g.add(p);
+    bx(.18,.80,.2,Ml(bot),0,-.40,0,p);
+    bx(.2,.1,.3,Ml('#241a14'),0,-.80,.04,p);
+    return p;
+  });
+  bx(.46,.62,.28,Ml(top),0,1.15,0,g);
+  bx(.12,.55,.14,Ml(top),-.3,1.14,0,g);
+  bx(.12,.55,.14,Ml(top),.3,1.14,0,g);
+  if(o.apron)bx(.42,.52,.03,Ml(o.apron),0,.92,.16,g);
+  if(o.skirt)bx(.5,.38,.3,Ml(o.skirt),0,.74,0,g);
+  const h=new THREE.Mesh(new THREE.SphereGeometry(.16,12,10),Ml(sk));
+  h.position.y=1.64;g.add(h);
+  const f=new THREE.Mesh(UP,Mb(0xffffff,{map:faceT}));
+  f.scale.set(.22,.22,1);f.position.set(0,1.64,.155);g.add(f);
+  bx(.36,.12,.36,Ml(o.hair||'#3b281c'),0,1.78,-.02,g);
+  if(o.long)bx(.34,.42,.12,Ml(o.hair||'#3b281c'),0,1.58,-.12,g);
+  return g;
+}
+
+const anim=[],strollers=[];
+function addNPC(parent,arrB,arrI,x,z,ry,id,name,style){
+  const p=person(style);
+  p.position.set(x,0,z);
+  p.rotation.y=ry;
+  parent.add(p);
+  anim.push(p);
+  arrB.push([x-.42,z-.42,x+.42,z+.42]);
+  arrI.push([x,z,()=>name,id]);
+}
+
+// Outdoor NPCs
+addNPC(W,XB,INT,-3.8, 5.8, 0.5,      'paul',  'Opa Paul',{top:'#5c6b54',bot:'#33302b',hair:'#dcdcdc'});
+addNPC(W,XB,INT, 4.4, 9.8,-Math.PI/2,'lina',  'Lina',    {top:'#3b6e8c',skirt:'#2b2b38',long:1,hair:'#8a4b2b'});
+addNPC(W,XB,INT, 1.8,-23.2,Math.PI,  'claire','Claire',  {top:'#c97a34',bot:'#2d3b32',long:1,hair:'#3a2418'});
+addNPC(W,XB,INT,-4.2,15.5, Math.PI/2,'lukas', 'Lukas',   {top:'#4b6982',bot:'#2a2d36',hair:'#5e3d24'});
+
+// Outdoor landmarks
+INT.push([-2.4, 3.0, ()=>S.lang==='fr'?'Fontaine du village (Brunnen)':'Village Fountain (Brunnen)','fountain']);
+INT.push([-2.2,-23.8,()=>S.lang==='fr'?'Panorama Vignes & Vosges':'Vineyards & Vosges Overlook','overlook']);
+
+// Strolling villagers adding life to the street
+[
+  {z0:24,z1:-20,x:-1.6,v:1.1,style:{top:'#7a4b5c',skirt:'#2c2936',long:1,hair:'#4a2e1b'}},
+  {z0:-18,z1:22,x: 1.7,v:0.95,style:{top:'#49634d',bot:'#2d2b28',hair:'#777'}}
+].forEach((st,idx)=>{
+  const g=person(st.style);
+  W.add(g);
+  strollers.push({g,x:st.x,z:rr(st.z0,st.z1),a:Math.min(st.z0,st.z1),b:Math.max(st.z0,st.z1),v:(idx%2?1:-1)*st.v,ph:idx*2});
+});
+
+// ===== 3 COMPLETE INDOOR VENUES =====
+const ROOMS={};
+function buildRoom(key,cfg){
+  const r={g:new THREE.Group(),B:[],I:[],W:cfg.W,D:cfg.D,bg:cfg.bg};
+  r.g.visible=false;
+  r.g.position.set(500,0,500);
+  sc.add(r.g);
+
+  const g=r.g, Ww=cfg.W, Dd=cfg.D, H=3.3;
+  const flTex=cv(64,64,c=>{
+    c.fillStyle=cfg.floorCol;c.fillRect(0,0,64,64);
+    for(let i=0;i<8;i++){c.fillStyle='rgba(0,0,0,.12)';c.fillRect(0,i*8,64,1);}
+  });
+  flTex.repeat.set(4,4);
+  bx(Ww,.1,Dd,Ml(0xffffff,{map:flTex}),Ww/2,0,Dd/2,g);
+  bx(Ww,.1,Dd,Ml('#382212'),Ww/2,H,Dd/2,g);
+
+  const wm=Ml(cfg.wallCol);
+  [[Ww,H,.2,Ww/2,H/2,0],[Ww,H,.2,Ww/2,H/2,Dd],[.2,H,Dd,0,H/2,Dd/2],[.2,H,Dd,Ww,H/2,Dd/2]].forEach(a=>bx(a[0],a[1],a[2],wm,a[3],a[4],a[5],g));
+  for(let z=2;z<Dd;z+=3)bx(Ww,.22,.24,Ml('#472b15'),Ww/2,H-.12,z,g);
+
+  (cfg.lights||[]).forEach(p=>{
+    const l=new THREE.PointLight(p[2]||0xffc278,1.05,16);
+    l.position.set(p[0],H-.5,p[1]);g.add(l);
+    bx(.38,.24,.38,Mb('#ffd88a'),p[0],H-.25,p[1],g);
+  });
+
+  // Exit door
+  bx(1.8,2.3,.2,Ml('#4a2c18'),Ww/2,1.15,.12,g);
+  const exSg=new THREE.Mesh(UP,Mb(0xffffff,{map:signTex('ÜSSGÀNG · SORTIE','#2e1b10','#ffd685')}));
+  exSg.scale.set(1.8,.42,1);exSg.position.set(Ww/2,2.55,.16);g.add(exSg);
+  r.I.push([Ww/2,1.1,()=>tUI('exitDoor'),'exit']);
+
+  cfg.build(g,r);
+  ROOMS[key]=r;
+}
+
+// 1. WINSTUB (Flammekueche)
+buildRoom('winstub',{
+  W:14,D:12,floorCol:'#5c3b20',wallCol:'#dfd0b4',bg:0x140e0a,
+  lights:[[4,5,0xffb866],[10,5,0xffb866],[7,9,0xffa64d]],
+  build:(g,r)=>{
+    // Wood oven
+    bx(3.2,2.2,1.8,Ml('#8c4232'),7,1.1,10.8,g);
+    bx(1.3,.8,.2,Mb('#ff7b29'),7,.95,9.88,g);
+    glow('#ff8c38',3.2,2.2,7,1.0,9.6,0,g,.6);
+    r.B.push([5.3,9.8,8.7,11.8]);
+
+    const menuB=new THREE.Mesh(UP,Mb(0xffffff,{map:signTex('FLAMMEKÜECHE · BÌBBELESKÄS','#1c241d','#fff2cc')}));
+    menuB.scale.set(3.4,1.1,1);menuB.position.set(3.2,2.0,11.85);menuB.rotation.y=Math.PI;g.add(menuB);
+    r.I.push([3.2,10.6,()=>S.lang==='fr'?'Ardoise du menu':'Menu Chalkboard','menu_board']);
+
+    [[3.2,4.5],[3.2,7.8],[10.6,4.5],[10.6,7.8]].forEach(t=>{
+      bx(2.0,.78,1.2,Ml('#6e4626'),t[0],.39,t[1],g);
+      bx(1.9,.03,.5,Ml('#c93b3b'),t[0],.8,t[1],g);
+      r.B.push([t[0]-1.05,t[1]-.65,t[0]+1.05,t[1]+.65]);
+    });
+
+    bx(.9,.95,.9,Ml('#4a2d18'),12.4,.48,9.8,g);
+    bx(.45,.45,.45,Mb('#d9a441'),12.4,1.15,9.8,g,UC);
+    r.B.push([11.8,9.2,13.0,10.4]);
+    r.I.push([11.4,9.2,()=>S.lang==='fr'?'Coin musique':'Music Corner','music_box']);
+
+    addNPC(g,r.B,r.I, 8.8,9.2,Math.PI,'hansi',  'Hansi',  {top:'#f5efe6',apron:'#3b5e43',bot:'#2c2a36',hair:'#7a5a42'});
+    addNPC(g,r.B,r.I,10.6,6.3,Math.PI,'georges','Georges',{top:'#7a4832',bot:'#2d2b38',hair:'#b8b8b8'});
+    addNPC(g,r.B,r.I, 3.2,6.3,0,      'elsa',   'Elsa',   {top:'#8a4252',skirt:'#2b2836',long:1,hair:'#4a2c18'});
+  }
+});
+
+// 2. BÄCKEREI (Bakery & Kougelhopf)
+buildRoom('bakery',{
+  W:11,D:10,floorCol:'#7a5838',wallCol:'#f2e4c9',bg:0x1a130c,
+  lights:[[3.5,5,0xffd699],[7.5,5,0xffd699]],
+  build:(g,r)=>{
+    // Display counter
+    bx(6.8,.95,1.2,Ml('#6e4726'),5.5,.48,6.5,g);
+    r.B.push([2.0,5.8,9.0,7.2]);
+    // Kougelhopf cakes & pretzels on display
+    [3.2,4.6,6.0,7.4].forEach((x,i)=>{
+      bx(.5,.36,.5,Ml(i%2?'#c9823c':'#b36b2b'),x,1.12,6.5,g,UC);
+      bx(.3,.08,.3,Mb('#fff8eb'),x,1.31,6.5,g,UC); // powdered sugar
+    });
+    // Bread shelves on back wall
+    bx(8.0,2.2,.6,Ml('#54341a'),5.5,1.1,9.5,g);
+    r.B.push([1.4,9.1,9.6,9.9]);
+
+    const sg=new THREE.Mesh(UP,Mb(0xffffff,{map:signTex('KOUGELHOPF · BRÄTZEL','#4a2b14','#ffe09e')}));
+    sg.scale.set(3.6,.9,1);sg.position.set(5.5,2.5,9.15);sg.rotation.y=Math.PI;g.add(sg);
+
+    addNPC(g,r.B,r.I,5.5,7.9,Math.PI,'marthe','Marthe',{top:'#b84b4b',apron:'#f7f2e7',skirt:'#3a2d3d',long:1,hair:'#6e472b'});
+    r.I.push([3.5,5.5,()=>S.lang==='fr'?'Présentoir à Kougelhopf':'Kougelhopf Display','kougelhopf_case']);
+  }
+});
+
+// 3. WÌNKELLER (Wine Cellar)
+buildRoom('cellar',{
+  W:12,D:10,floorCol:'#4a4542',wallCol:'#9e9386',bg:0x120f14,
+  lights:[[4,5,0xffb366],[8,5,0xffb366]],
+  build:(g,r)=>{
+    // Giant oak wine barrels along walls
+    [2.5,5.2,7.9].forEach(z=>{
+      const b1=bx(1.5,1.5,1.8,Ml('#59361b'),1.3,.9,z,g,UC);b1.rotation.z=Math.PI/2;
+      const b2=bx(1.5,1.5,1.8,Ml('#59361b'),10.7,.9,z,g,UC);b2.rotation.z=Math.PI/2;
+    });
+    r.B.push([0.3,1.5,2.3,8.8],[9.7,1.5,11.7,8.8]);
+
+    // Tasting barrel table in center
+    bx(1.4,1.0,1.4,Ml('#694020'),6.0,.5,5.8,g,UC);
+    bx(.18,.45,.18,Ml('#2e6b3e'),5.8,1.2,5.8,g,UC); // Riesling bottle
+    r.B.push([5.1,4.9,6.9,6.7]);
+
+    const sg=new THREE.Mesh(UP,Mb(0xffffff,{map:signTex('RÌESLING · GEWÜRZTRÀMINER','#29192e','#f5d08a')}));
+    sg.scale.set(3.8,.9,1);sg.position.set(6.0,2.3,9.85);sg.rotation.y=Math.PI;g.add(sg);
+
+    addNPC(g,r.B,r.I,6.0,7.5,Math.PI,'weber','Herr Weber',{top:'#3b4d3b',apron:'#4a3321',bot:'#292624',hair:'#c8c8c8'});
+  }
+});
+
+// ===== DIALOGUE & STORY TREES =====
+const D={
+  hansi:{
+    sp:'Hansi',
+    pid:'greet_evening',
+    choices:[
+      {
+        pid:'greet_reply',
+        reply:{
+          bas:"Wìllkumme! S'Fier brennt schun. Wàs därf ìch dìr brìnge?",
+          haut:"Wìllkumma! S'Fiir brennt schun. Wàs därf ìch dìr brìnga?",
+          fr:"Bienvenue ! Le feu crépite déjà. Qu'est-ce que je peux t'apporter ?",
+          en:"Welcome! The fire is already crackling. What can I bring you?"
+        },
+        next:'hansi_order'
+      },
+      {
+        pid:'music_nice',
+        reply:{
+          bas:"Gäll! Dàs ìsch unser Müsik. Màch dìr's gemüetlich!",
+          haut:"Gäll! Dàs ìsch unser Müsik. Màch dìr's gmiatlich!",
+          fr:"N'est-ce pas ! C'est notre musique. Installe-toi bien !",
+          en:"Isn't it! That's our music. Make yourself at home!"
+        },
+        next:'hansi_order'
+      }
+    ]
+  },
+  hansi_order:{
+    sp:'Hansi',
+    text:{
+      bas:"Hìtt hàn m'r frìscher Teig un güeter Bìbbeleskäs. Wàs möchsch?",
+      haut:"Hìtt hàn m'r frìscher Taig un güater Bìbbeleskäs. Wàs wìtt?",
+      fr:"Aujourd'hui nous avons de la pâte fraîche et du bon fromage blanc. Que souhaites-tu ?",
+      en:"Today we have fresh dough and good fromage blanc. What would you like?"
+    },
+    choices:[
+      {
+        pid:'order_trad',
+        reply:{
+          bas:"E Klassiker! Kummt sofort üss-em Ofe.",
+          haut:"A Klassiker! Kummt sofort üss-em Ofa.",
+          fr:"Un classique ! Elle sort tout de suite du four.",
+          en:"A classic! Coming right out of the oven."
+        },
+        next:'hansi_taste'
+      },
+      {
+        pid:'order_cheese',
+        reply:{
+          bas:"S'ìsch gschrìwwe! Mìt frìsche Krütter üss-em Gàrte.",
+          haut:"S'ìsch gschrìwa! Mìt frìscha Krütter üss-em Gàrta.",
+          fr:"C'est noté ! Avec des herbes fraîches du jardin.",
+          en:"Noted! With fresh herbs from the garden."
+        },
+        next:'hansi_taste'
+      },
+      {
+        pid:'order_drink',
+        reply:{
+          bas:"E kàlter Àpfelsàft üss-em Dìrfel — do bìtte!",
+          haut:"A kàlter Àpfelsàft üss-em Dìrfel — do bìtta!",
+          fr:"Un jus de pomme bien frais du village — voilà !",
+          en:"A crisp apple juice from the village—here you go!"
+        },
+        next:'hansi_order'
+      }
+    ]
+  },
+  hansi_taste:{
+    sp:'Hansi',
+    text:{
+      bas:"So, do ìsch dini Flammeküeche, gànz heiß! Wie schmäckt's?",
+      haut:"So, do ìsch dini Flammeküacha, gànz haiß! Wia schmäckt's?",
+      fr:"Et voilà ta tarte flambée, toute chaude ! Comment la trouves-tu ?",
+      en:"Here is your Flammekueche, piping hot! How does it taste?"
+    },
+    choices:[
+      {
+        pid:'food_delicious',
+        reply:{
+          bas:"Dàs freit mìch! Blìeb so làng wie dü wìtt.",
+          haut:"Dàs frait mìch! Bliib so làng wia dü wìtt.",
+          fr:"Ça me fait plaisir ! Reste aussi longtemps que tu veux.",
+          en:"That makes me happy! Stay as long as you like."
+        },
+        end:true
+      }
+    ]
+  },
+  georges:{
+    sp:'Georges',
+    pid:'music_song',
+    choices:[
+      {
+        pid:'music_nice',
+        reply:{
+          bas:"D'Müsik brìngt d'Lìt zàmme, ìm Dìrfel wie ìn de Stàdt.",
+          haut:"D'Müsik brìngt d'Liit zàmma, ìm Dìrfel wia ìn der Stàdt.",
+          fr:"La musique rassemble les gens, au village comme en ville.",
+          en:"Music brings people together, in the village as in the city."
+        },
+        end:true
+      },
+      {
+        pid:'walk_stroll',
+        reply:{
+          bas:"Dü màchsch's rìchtig! E rüehjiger Spàziergàng ìm Dìrfel düet güet.",
+          haut:"Dü màchsch's rìchtig! A rüahjiger Spàziargàng ìm Dìrfel tüat güat.",
+          fr:"Tu as bien raison ! Une promenade tranquille au village fait du bien.",
+          en:"You've got the right idea! A quiet stroll in the village does wonders."
+        },
+        end:true
+      }
+    ]
+  },
+  elsa:{
+    sp:'Elsa',
+    pid:'greet_day',
+    choices:[
+      {
+        pid:'food_delicious',
+        reply:{
+          bas:"Bìs zum nägschte Mol! Vergìss nìt d'Bäckerei drìwwe ze bsüeche.",
+          haut:"Bìs zum nägschta Mol! Vergìss nìt d'Bäckerei drìwa z'bsüacha.",
+          fr:"À la prochaine ! N'oublie pas de visiter la boulangerie en face.",
+          en:"Until next time! Don't forget to visit the bakery across the lane."
+        },
+        end:true
+      }
+    ]
+  },
+  marthe:{
+    sp:'Marthe',
+    pid:'bakery_welcome',
+    choices:[
+      {
+        pid:'kougelhopf',
+        reply:{
+          bas:"Mìt Rosine un Màndle — do bìtte!",
+          haut:"Mìt Rosina un Màndla — do bìtta!",
+          fr:"Aux raisins secs et aux amandes — voilà !",
+          en:"With raisins and almonds—here you go!"
+        },
+        next:'marthe_price'
+      },
+      {
+        pid:'goodbye',
+        reply:{
+          bas:"Àdjee! Kumm güet heim!",
+          haut:"Àdjee! Kumm güat haim!",
+          fr:"Au revoir ! Rentre bien !",
+          en:"Goodbye! Have a safe trip home!"
+        },
+        end:true
+      }
+    ]
+  },
+  marthe_price:{
+    sp:'Marthe',
+    text:{
+      bas:"Dàs màcht drei Euro. E scheener Dàà noch!",
+      haut:"Dàs màcht drei Euro. A scheener Tàg noch!",
+      fr:"Cela fait trois euros. Bonne journée encore !",
+      en:"That'll be three euros. Have a lovely day!"
+    },
+    choices:[
+      {
+        pid:'ask_price',
+        reply:{
+          bas:"Gärn gscheh! Lòss dìr's schmecke.",
+          haut:"Gärn gscheh! Lòss dìr's schmecka.",
+          fr:"Avec plaisir ! Régale-toi bien.",
+          en:"You're very welcome! Enjoy it."
+        },
+        end:true
+      }
+    ]
+  },
+  weber:{
+    sp:'Herr Weber',
+    pid:'wine_welcome',
+    choices:[
+      {
+        pid:'wine_taste',
+        reply:{
+          bas:"S'Gsùndheit! Unser Rìesling wàchst drìwwe àn de Vogese-Häng.",
+          haut:"S'Gsùndheit! Unser Rìesling wàchst drìwa àn da Vogesa-Häng.",
+          fr:"Santé ! Notre Riesling pousse là-bas sur les coteaux des Vosges.",
+          en:"Cheers! Our Riesling grows over there on the Vosges slopes."
+        },
+        next:'weber_vines'
+      }
+    ]
+  },
+  weber_vines:{
+    sp:'Herr Weber',
+    pid:'wine_vineyard',
+    choices:[
+      {
+        pid:'mountains_clear',
+        reply:{
+          bas:"Jà, wenn d'Luft klàr ìsch, sìeht m'r bìs nùff ìn d'Bärje.",
+          haut:"Jà, wenn d'Luft klàr ìsch, sìaht m'r bìs nùff ìn d'Bärja.",
+          fr:"Oui, quand l'air est clair, on voit jusqu'en haut des montagnes.",
+          en:"Yes, when the air is clear, you can see all the way up the mountains."
+        },
+        end:true
+      }
+    ]
+  },
+  lina:{
+    sp:'Lina',
+    pid:'how_are_you',
+    choices:[
+      {
+        pid:'walk_stroll',
+        reply:{
+          bas:"D'Hììser mìt de Gerànie sin àlt, àwer gànz läwendig!",
+          haut:"D'Hiiser mìt da Gerània sìnn àlt, àwer gànz läwendig!",
+          fr:"Les maisons aux géraniums sont anciennes, mais pleines de vie !",
+          en:"The houses with geraniums are old, yet full of life!"
+        },
+        end:true
+      },
+      {
+        pid:'weather_rain',
+        reply:{
+          bas:"D'Vordächer schìtze güet vor-em Rähje, gäll!",
+          haut:"D'Vordächer schìtza güat vor-em Rähja, gäll!",
+          fr:"Les encorbellements protègent bien de la pluie, n'est-ce pas !",
+          en:"The overhanging upper floors shelter nicely from the rain, don't they!"
+        },
+        end:true
+      }
+    ]
+  },
+  lukas:{
+    sp:'Lukas',
+    pid:'weather_calm',
+    choices:[
+      {
+        pid:'weather_snow',
+        reply:{
+          bas:"Ìm Wìnter ìsch s'Dìrfel unter-em Schnee wie e Märel.",
+          haut:"Ìm Wìnter ìsch s'Dìrfel unter-em Schnee wia a Märel.",
+          fr:"En hiver, le village sous la neige ressemble à un conte.",
+          en:"In winter, the village under snow looks like a fairytale."
+        },
+        end:true
+      }
+    ]
+  },
+  paul:{
+    sp:'Opa Paul',
+    pid:'straight_ahead',
+    choices:[
+      {
+        pid:'where_winstub',
+        reply:{
+          bas:"D'Wìnstub ìsch glei drìwwe rächts — hörsch dü d'Müsik?",
+          haut:"D'Wìnstub ìsch gli drìwa rächts — hörsch dü d'Müsik?",
+          fr:"La winstub est juste en face à droite — tu entends la musique ?",
+          en:"The winstub is right across on the right—do you hear the music?"
+        },
+        end:true
+      },
+      {
+        pid:'goodbye',
+        reply:{
+          bas:"Màch's güet, mìn Frìnd!",
+          haut:"Màch's güat, mìì Frìnd!",
+          fr:"Prends soin de toi, mon ami !",
+          en:"Take care, my friend!"
+        },
+        end:true
+      }
+    ]
+  },
+  claire:{
+    sp:'Claire',
+    pid:'mountains_clear',
+    choices:[
+      {
+        pid:'wine_vineyard',
+        reply:{
+          bas:"D'Räwe un d'Vogese hìnter-em Dìrfel — d'scheenscht Üssìcht!",
+          haut:"D'Räwa un d'Vogesa hìnter-em Dìrfel — d'scheenscht Üssìcht!",
+          fr:"Les vignes et les Vosges derrière le village — la plus belle vue !",
+          en:"The vineyards and the Vosges behind the village—the finest view!"
+        },
+        end:true
+      }
+    ]
+  },
+  fountain:{sp:'Brunnen · Fontaine',pid:'straight_ahead',choices:[{pid:'weather_calm',end:true}]},
+  overlook:{sp:'Vogese · Vosges',pid:'mountains_clear',choices:[{pid:'wine_vineyard',end:true}]},
+  menu_board:{sp:'Ardoise · Menu',pid:'order_trad',choices:[{pid:'order_cheese',end:true}]},
+  music_box:{sp:'Müsik',pid:'music_song',choices:[{pid:'music_nice',end:true}]},
+  kougelhopf_case:{sp:'Kougelhopf',pid:'kougelhopf',choices:[{pid:'ask_price',end:true}]}
+};
+
+// ===== VN DIALOGUE ENGINE =====
+const vn=$('vn');
+const PORT={
+  Hansi:['#f5efe6','#7a5a42','#3b5e43',0],
+  Georges:['#7a4832','#b8b8b8','#2f2438',0],
+  Elsa:['#8a4252','#4a2c18','#33222b',1],
+  Marthe:['#b84b4b','#6e472b','#462b34',1],
+  Herr:['#3b4d3b','#c8c8c8','#243024',0],
+  Opa:['#5c6b54','#dcdcdc','#2e382e',0],
+  Lina:['#3b6e8c','#8a4b2b','#2b3446',1],
+  Lukas:['#4b6982','#5e3d24','#222b36',0],
+  Claire:['#c97a34','#3a2418','#283834',1]
+};
+
+function drawPortrait(sp){
+  const c=$('pt');if(!c)return;
+  const p=PORT[sp.split(' ')[0]];
+  if(!p){c.style.display='none';return;}
+  const g=c.getContext('2d');
+  g.fillStyle=p[2];g.fillRect(0,0,42,42);
+  g.fillStyle=p[0];g.fillRect(6,29,30,14);
+  g.fillStyle='#ecc7a3';g.fillRect(17,23,8,8);
+  g.beginPath();g.arc(21,17,9,0,7);g.fill();
+  g.fillStyle=p[1];g.fillRect(11,5,20,8);
+  if(p[3]){g.fillRect(10,8,4,20);g.fillRect(28,8,4,20);}
+  g.fillStyle='#222';g.fillRect(16,16,3,3);g.fillRect(24,16,3,3);
+  g.fillStyle='#b8685c';g.fillRect(18,22,6,1);
+}
+
+let tyH=0;
+function openVN(){S.vn=1;vn.style.display='block';if(document.exitPointerLock)document.exitPointerLock();}
+function closeVN(){S.vn=0;vn.style.display='none';clearInterval(tyH);}
+
+function showNode(nodeId,customReply,speakerOverride,nextAfterReply){
+  openVN();
+  const node=D[nodeId]||{};
+  const sp=speakerOverride||node.sp||'Village';
+  let alsText='',trText='',noteText='';
+
+  if(customReply){
+    alsText=customReply[S.dial];
+    trText=customReply[S.lang];
+  }else if(node.pid){
+    learn(node.pid);
+    alsText=pAls(node.pid);
+    trText=pTr(node.pid);
+    const nObj=PHRASES[node.pid].note;
+    if(nObj)noteText=nObj[S.lang]||'';
+  }else if(node.text){
+    alsText=node.text[S.dial];
+    trText=node.text[S.lang];
+  }
+
+  vn.innerHTML=`
+    <div class="row">
+      <canvas id="pt" width="42" height="42"></canvas>
+      <div style="flex:1">
+        <div class="hdr">
+          <b>${sp}</b>
+          <button class="mini-btn" id="togTrBtn">${S.showTr?tUI('hideTr'):tUI('showTr')}</button>
+        </div>
+        <div id="als"></div>
+        <div id="tr" style="display:${S.showTr?'block':'none'}">${trText}</div>
+        ${noteText?`<div id="noteBox">💡 ${noteText}</div>`:''}
+        <div id="ch"></div>
+      </div>
+    </div>`;
+  drawPortrait(sp);
+
+  $('togTrBtn').onclick=(e)=>{
+    e.stopPropagation();
+    S.showTr=!S.showTr;
+    $('tr').style.display=S.showTr?'block':'none';
+    $('togTrBtn').textContent=S.showTr?tUI('hideTr'):tUI('showTr');
+  };
+
+  const alsEl=$('als'),chEl=$('ch');
+  let i=0,built=0;
+  const buildChoices=()=>{
+    if(built)return;
+    built=1;
+    clearInterval(tyH);
+    alsEl.textContent=alsText;
+
+    if(customReply){
+      const b=document.createElement('button');
+      b.className='ch-btn';
+      b.textContent=nextAfterReply?tUI('continue'):tUI('leave');
+      b.onclick=()=>{
+        tone(580,0,.1,.06);
+        if(nextAfterReply)showNode(nextAfterReply);
+        else closeVN();
+      };
+      chEl.appendChild(b);
+      return;
+    }
+
+    (node.choices||[]).forEach(c=>{
+      const b=document.createElement('button');
+      b.className='ch-btn';
+      const cAls=c.pid?pAls(c.pid):c.als[S.dial];
+      const cTr=c.pid?pTr(c.pid):c.als[S.lang];
+      b.innerHTML=`${cAls}${S.showTr?`<small>${cTr}</small>`:''}`;
+      b.onclick=()=>{
+        if(c.pid)learn(c.pid);
+        tone(680,0,.11,.07);
+        if(c.reply){
+          showNode(nodeId,c.reply,sp,c.end?null:c.next);
+        }else if(c.next){
+          showNode(c.next);
+        }else{
+          closeVN();
+        }
+      };
+      chEl.appendChild(b);
+    });
+
+    const lv=document.createElement('button');
+    lv.className='ch-btn';
+    lv.style.opacity='.82';
+    lv.textContent=tUI('leave');
+    lv.onclick=()=>closeVN();
+    chEl.appendChild(lv);
+  };
+
+  clearInterval(tyH);
+  tyH=setInterval(()=>{
+    i+=2;
+    alsEl.textContent=alsText.slice(0,i);
+    if(i>=alsText.length)buildChoices();
+  },18);
+  vn.onclick=(e)=>{if(!e.target.closest('button'))buildChoices();};
+}
+
+// ===== AUDIO SYSTEM (GITHUB REPO MP3 + WEB AUDIO FALLBACK) =====
+let A=null,master,mute=false,mp3={},chordT=0,chordIdx=0;
+const CHORDS=[[261.6,329.6,392.0],[220.0,261.6,329.6],[174.6,220.0,261.6],[196.0,246.9,293.7]];
+
+function initAudio(){
+  if(A)return;
+  try{
+    A=new (window.AudioContext||window.webkitAudioContext)();
+    master=A.createGain();
+    master.gain.value=.65;
+    master.connect(A.destination);
+
+    // Loads audio/music.mp3 (for the Winstub) and audio/village.mp3 (optional outdoor ambience)
+    ['music','village'].forEach(nm=>{
+      fetch('audio/'+nm+'.mp3')
+        .then(r=>r.ok?r.arrayBuffer():Promise.reject())
+        .then(b=>A.decodeAudioData(b))
+        .then(buf=>{
+          const src=A.createBufferSource();
+          src.buffer=buf;
+          src.loop=true;
+          const g=A.createGain();
+          g.gain.value=0;
+          src.connect(g).connect(master);
+          src.start();
+          mp3[nm]=g;
+        })
+        .catch(()=>{});
+    });
+  }catch(e){A=null;}
+}
+
+function tone(f,t0,d,v){
+  if(!A||mute)return;
+  const o=A.createOscillator(),g=A.createGain();
+  o.type='triangle';o.frequency.value=f;
+  g.gain.setValueAtTime(v,A.currentTime+t0);
+  g.gain.exponentialRampToValueAtTime(.0008,A.currentTime+t0+d);
+  o.connect(g).connect(master);
+  o.start(A.currentTime+t0);o.stop(A.currentTime+t0+d);
+}
+
+function stepSound(){
+  if(!A||mute)return;
+  tone(S.in?155:235,0,.055,.022);
+}
+
+function updateAudio(dt){
+  if(!A)return;
+  const t=A.currentTime;
+  const distWinstub=Math.hypot(pos.x-5.3,pos.z-7.5);
+  const inWinstub=S.in==='winstub';
+
+  if(mp3.music){
+    const target=mute?0:(inWinstub?.55:(!S.in?cl(.24-distWinstub*.014,0,.2):0));
+    mp3.music.gain.setTargetAtTime(target,t,.4);
+  }else if(!mute && (inWinstub || (!S.in && distWinstub<11))){
+    chordT+=dt;
+    if(chordT>2.4){
+      chordT=0;
+      const vol=inWinstub?.028:.011;
+      CHORDS[chordIdx%CHORDS.length].forEach(f=>tone(f,0,2.2,vol));
+      chordIdx++;
+    }
+  }
+  if(mp3.village){
+    mp3.village.gain.setTargetAtTime(mute?0:(S.in?.05:.35),t,.4);
+  }
+}
+
+// ===== POCKET NOTEBOOK =====
+function toggleNotebook(){
+  if(S.vn)return;
+  S.ph=!S.ph;
+  $('ph').style.display=S.ph?'block':'none';
+  if(S.ph){
+    if(document.exitPointerLock)document.exitPointerLock();
+    drawNotebook();
+  }
+}
+
+function drawNotebook(){
+  if(!S.ph)return;
+  const total=Object.keys(PHRASES).length;
+  $('phh').innerHTML=`<b style="color:#ffd88c;font-size:15px">📖 ${tUI('nbTitle')}</b><small style="color:#cbbba4">${tUI('learnedCount')(S.learned.size,total)}</small>`;
+
+  const tabs=[[0,'tabPhrases'],[1,'tabMap'],[2,'tabSet']];
+  $('phtabs').innerHTML=tabs.map(t=>`<button class="${S.tab===t[0]?'act':''}" onclick="S.tab=${t[0]};drawNotebook()">${tUI(t[1])}</button>`).join('');
+
+  let h='';
+  if(S.tab===0){
+    h+=`<div style="margin-bottom:6px"><button class="${S.compare?'act':''}" onclick="S.compare=!S.compare;drawNotebook()">${tUI('compareBtn')}</button></div>`;
+    h+=`<div style="font-size:11px;color:#bfa98e;margin-bottom:8px">${tUI('dialectNote')}</div>`;
+    const cats=tUI('cats');
+    for(const ck of Object.keys(cats)){
+      const items=Object.keys(PHRASES).filter(id=>PHRASES[id].cat===ck && S.learned.has(id));
+      if(!items.length)continue;
+      h+=`<div style="margin-top:8px"><span class="cat-tag">${cats[ck]}</span></div>`;
+      items.forEach(id=>{
+        const p=PHRASES[id];
+        h+=`<div class="card">
+          <div style="color:#fff6e5;font-weight:600">${p[S.dial]}</div>
+          ${S.compare?`<div style="color:#ffd384;font-size:12px;margin-top:2px">${S.dial==='bas'?'Haut-Rhin: '+p.haut:'Bas-Rhin: '+p.bas}</div>`:''}
+          <div style="color:#cbbba4;font-size:12px;margin-top:2px">${p[S.lang]}</div>
+          ${p.note?`<div style="color:#9fd8c6;font-size:11px;margin-top:3px">💡 ${p.note[S.lang]}</div>`:''}
+        </div>`;
+      });
+    }
+  }else if(S.tab===1){
+    h=`<canvas id="mp" width="320" height="260" style="width:100%;background:#12161f;border-radius:8px;border:1px solid #5c4632"></canvas>
+       <div style="font-size:12px;color:#d6c4ab;margin-top:6px">
+         🍷 ${tUI('mapWinstub')}<br>
+         🥨 ${tUI('mapBakery')}<br>
+         🍇 ${tUI('mapCellar')}<br>
+         ⛲ ${tUI('mapFountain')}<br>
+         ⛰️ ${tUI('mapOverlook')}
+       </div>`;
+  }else{
+    h=`<div class="card">
+        <div><b>${tUI('setLang')}</b></div>
+        <button class="${S.lang==='fr'?'act':''}" onclick="S.lang='fr';updateTopUI();drawNotebook()">🇫🇷 Français</button>
+        <button class="${S.lang==='en'?'act':''}" onclick="S.lang='en';updateTopUI();drawNotebook()">🇬🇧 English</button>
+      </div>
+      <div class="card">
+        <div><b>${tUI('setDial')}</b></div>
+        <button class="${S.dial==='bas'?'act':''}" onclick="S.dial='bas';updateTopUI();drawNotebook()">Bas-Rhin (Nord)</button>
+        <button class="${S.dial==='haut'?'act':''}" onclick="S.dial='haut';updateTopUI();drawNotebook()">Haut-Rhin (Sud)</button>
+      </div>
+      <div class="card">
+        <div><b>${tUI('setTime')}</b></div>
+        <button class="${S.time==='day'?'act':''}" onclick="S.time='day';updateTopUI();applyEnvironment();drawNotebook()">${tUI('timeLbl').day}</button>
+        <button class="${S.time==='dusk'?'act':''}" onclick="S.time='dusk';updateTopUI();applyEnvironment();drawNotebook()">${tUI('timeLbl').dusk}</button>
+        <button class="${S.time==='night'?'act':''}" onclick="S.time='night';updateTopUI();applyEnvironment();drawNotebook()">${tUI('timeLbl').night}</button>
+      </div>
+      <div class="card">
+        <div><b>${tUI('setWeather')}</b></div>
+        <button class="${S.weather==='clear'?'act':''}" onclick="S.weather='clear';updateTopUI();applyEnvironment();drawNotebook()">${tUI('weathLbl').clear}</button>
+        <button class="${S.weather==='rain'?'act':''}" onclick="S.weather='rain';updateTopUI();applyEnvironment();drawNotebook()">${tUI('weathLbl').rain}</button>
+        <button class="${S.weather==='snow'?'act':''}" onclick="S.weather='snow';updateTopUI();applyEnvironment();drawNotebook()">${tUI('weathLbl').snow}</button>
+      </div>
+      <div class="card">
+        <div><b>${tUI('setAutoTr')}</b></div>
+        <button class="${S.showTr?'act':''}" onclick="S.showTr=!S.showTr;drawNotebook()">${S.showTr?tUI('on'):tUI('off')}</button>
+      </div>`;
+  }
+  $('phb').innerHTML=h;
+  if(S.tab===1)drawMinimap();
+}
+
+function drawMinimap(){
+  const c=$('mp');if(!c)return;
+  const g=c.getContext('2d');
+  g.fillStyle='#2a3b26';g.fillRect(0,0,320,260);
+  g.fillStyle='#6e675f';g.fillRect(144,18,32,232);
+  g.beginPath();g.arc(160,152,24,0,7);g.fill();
+  g.fillStyle='#4a5a75';g.fillRect(0,0,320,24);
+  g.fillStyle='#ffe8b8';g.font='10px sans-serif';g.fillText('⛰️ Vignes & Vosges',112,15);
+
+  g.fillStyle='#d96b43';g.fillRect(180,158,24,22);g.fillText('🍷 Winstub',208,172);
+  g.fillStyle='#e0a84b';g.fillRect(118,195,22,20);g.fillText('🥨 Bäckerei',64,209);
+  g.fillStyle='#8c5496';g.fillRect(180,192,22,20);g.fillText('🍇 Wìnkeller',206,206);
+  g.fillStyle='#5ca4c9';g.beginPath();g.arc(150,150,6,0,7);g.fill();g.fillText('⛲',135,153);
+
+  const px=S.in?(S.back?S.back[0]:0):pos.x;
+  const pz=S.in?(S.back?S.back[1]:10):pos.z;
+  const mx=160+px*3.8, my=140+pz*3.8;
+  g.fillStyle='#ffdf59';g.strokeStyle='#000';
+  g.beginPath();g.arc(mx,my,5,0,7);g.fill();g.stroke();
+  g.fillStyle='#fff';g.fillText(tUI('mapYou'),8,250);
+}
+
+// ===== INPUT & MOVEMENT =====
+const pos={x:0,z:24};
+let yaw=0,pit=0,tv=[0,0],near=null,bob=0,stepD=0,RUN=false,jid=null,jo=null,lid=null,lp=[0,0];
+const K={};
+
+function toggleMute(){
+  mute=!mute;
+  if(master)master.gain.value=mute?0:.65;
+  $('bM').textContent=mute?'🔇':'🔊';
+}
+
+addEventListener('keydown',e=>{
+  K[e.code]=1;
+  if(e.code==='KeyE')interact();
+  if(e.code==='KeyP'||e.code==='Tab'){e.preventDefault();toggleNotebook();}
+  if(e.code==='KeyM')toggleMute();
+});
+addEventListener('keyup',e=>K[e.code]=0);
+
+addEventListener('mousemove',e=>{
+  if(document.pointerLockElement){
+    yaw-=e.movementX*.0024;
+    pit=cl(pit-e.movementY*.0024,-1.2,1.2);
+  }
+});
+$('c').onclick=()=>{
+  if(!S.vn && !S.ph && $('ov').style.display==='none' && $('c').requestPointerLock){
+    $('c').requestPointerLock();
+  }
+};
+
+addEventListener('pointerdown',e=>{
+  if(e.target.closest('#vn,#ph,#btns,#ov,#tip,#topRight'))return;
+  if(e.pointerType!=='mouse' && e.clientX<innerWidth/2){
+    jid=e.pointerId;jo=[e.clientX,e.clientY];
+    const J=$('joy');J.style.display='block';
+    J.style.left=e.clientX-50+'px';J.style.top=e.clientY-50+'px';
+    $('knob').style.transform='none';
+  }else{
+    lid=e.pointerId;lp=[e.clientX,e.clientY];
+  }
+});
+addEventListener('pointermove',e=>{
+  if(e.pointerId===jid){
+    const dx=cl((e.clientX-jo[0])/45,-1,1),dy=cl((e.clientY-jo[1])/45,-1,1);
+    tv=[dx,dy];
+    $('knob').style.transform=`translate(${dx*30}px,${dy*30}px)`;
+  }else if(e.pointerId===lid && !document.pointerLockElement){
+    yaw-=(e.clientX-lp[0])*.005;
+    pit=cl(pit-(e.clientY-lp[1])*.005,-1.2,1.2);
+    lp=[e.clientX,e.clientY];
+  }
+});
+const ptrUp=e=>{
+  if(e.pointerId===jid){jid=null;tv=[0,0];$('joy').style.display='none';}
+  if(e.pointerId===lid)lid=null;
+};
+addEventListener('pointerup',ptrUp);
+addEventListener('pointercancel',ptrUp);
+
+$('bE').onclick=()=>interact();
+$('bP').onclick=()=>toggleNotebook();
+$('tip').onclick=()=>interact();
+$('bR').onclick=()=>{RUN=!RUN;$('bR').style.background=RUN?'#6b4420':'#1e1726cc';};
+$('bM').onclick=()=>toggleMute();
+
+$('startBtn').onclick=()=>{
+  initAudio();
+  $('ov').style.display='none';
+  S.go=1;
+  updateTopUI();
+  applyEnvironment();
+  mono(S.lang==='fr'
+    ? '« Güete Owe... Flânez dans la ruelle ou entrez à la Winstub, la Bäckerei ou la Cave. »'
+    : '“Güete Owe... Stroll the lane or step inside the Winstub, Bakery, or Wine Cellar.”');
+};
+
+function hit(x,z,B){
+  for(const b of B){
+    if(x>b[0]-.36 && x<b[2]+.36 && z>b[1]-.36 && z<b[3]+.36)return 1;
+  }
+  return 0;
+}
+
+function fade(cb){
+  const f=$('fade');
+  f.style.opacity=1;
+  setTimeout(()=>{cb();f.style.opacity=0;},320);
+}
+
+function enterRoom(key){
+  S.back=[pos.x,pos.z,yaw];
+  fade(()=>{
+    S.in=key;
+    W.visible=false;sky.visible=false;celDisc.visible=false;precip.visible=false;
+    const rm=ROOMS[key];
+    rm.g.visible=true;
+    pos.x=rm.W/2;pos.z=1.7;yaw=Math.PI;pit=0;
+    sc.fog=null;
+    updateTopUI();
+  });
+}
+
+function exitRoom(){
+  fade(()=>{
+    ROOMS[S.in].g.visible=false;
+    S.in=null;
+    W.visible=true;sky.visible=true;celDisc.visible=true;
+    pos.x=S.back[0];pos.z=S.back[1];yaw=S.back[2];pit=0;
+    updateTopUI();
+    applyEnvironment();
+  });
+}
+
+function interact(){
+  if(S.vn||S.ph||!near)return;
+  near.fn();
+}
+
+function mono(txt){
+  const m=$('mono');
+  m.textContent=txt;
+  m.style.opacity=1;
+  clearTimeout(mono.h);
+  mono.h=setTimeout(()=>m.style.opacity=0,6000);
+}
+
+// ===== MAIN LOOP =====
+const fogV=new THREE.FogExp2(0x6b5668,.008);
+let last=performance.now(),tAcc=0;
+applyEnvironment();
+
+function update(dt){
+  tAcc+=dt;
+  const rm=S.in?ROOMS[S.in]:null;
+  const pause=S.vn||S.ph;
+
+  let mx=0,mz=0;
+  if(K.KeyW||K.KeyZ||K.ArrowUp)mz--;
+  if(K.KeyS||K.ArrowDown)mz++;
+  if(K.KeyA||K.KeyQ)mx--;
+  if(K.KeyD)mx++;
+  if(K.ArrowLeft)yaw+=dt*1.8;
+  if(K.ArrowRight)yaw-=dt*1.8;
+  mx+=tv[0];mz+=tv[1];
+
+  if(!pause && (mx||mz)){
+    const len=Math.hypot(mx,mz)||1;
+    const spd=(K.ShiftLeft||RUN?5.2:3.1)*dt;
+    const dx=(mx/len*Math.cos(yaw)+mz/len*Math.sin(yaw))*spd;
+    const dz=(-mx/len*Math.sin(yaw)+mz/len*Math.cos(yaw))*spd;
+
+    const B=rm?rm.B:XB;
+    const x1=rm?.45:-14, x2=rm?rm.W-.45:14;
+    const z1=rm?.45:-24, z2=rm?rm.D-.45:28;
+
+    const nx=pos.x+dx, nz=pos.z+dz;
+    if(!hit(nx,pos.z,B)&&nx>x1&&nx<x2)pos.x=nx;
+    if(!hit(pos.x,nz,B)&&nz>z1&&nz<z2)pos.z=nz;
+
+    const dStep=Math.hypot(dx,dz);
+    stepD+=dStep;bob+=dStep*3.2;
+    if(stepD>1.5){stepD=0;stepSound();}
+  }
+
+  const ox=rm?500:0;
+  cam.position.set(pos.x+ox,1.62+Math.sin(bob)*.028,pos.z+ox);
+  cam.rotation.set(pit,yaw,0);
+  plight.position.set(cam.position.x,2.3,cam.position.z);
+
+  if(!rm){
+    const fogCol=S.time==='day'?0x9bc4e2:(S.time==='dusk'?0x6b5668:0x141b36);
+    fogV.color.setHex(fogCol);
+    sc.background=new THREE.Color(fogCol);
+    sc.fog=fogV;
+    sky.position.copy(cam.position);
+    celDisc.position.set(cam.position.x-45,cam.position.y+(S.time==='day'?65:36),cam.position.z-165);
+    celDisc.lookAt(cam.position);
+
+    // Strolling villagers
+    strollers.forEach(s=>{
+      if(!pause)s.z+=s.v*dt;
+      if(s.z>s.b)s.v=-Math.abs(s.v);
+      if(s.z<s.a)s.v=Math.abs(s.v);
+      s.ph+=dt*4.5;
+      s.g.position.set(s.x,0,s.z);
+      s.g.rotation.y=s.v>0?0:Math.PI;
+      s.g.userData.L[0].rotation.x=Math.sin(s.ph)*.45;
+      s.g.userData.L[1].rotation.x=-Math.sin(s.ph)*.45;
+    });
+
+    // Rain / Snow animation
+    if(precip.visible){
+      const arr=pGeo.attributes.position.array;
+      const fallSpd=S.weather==='rain'?19:2.8;
+      for(let i=0;i<PN;i++){
+        arr[i*3+1]-=dt*fallSpd;
+        if(S.weather==='snow')arr[i*3]+=Math.sin(tAcc*1.5+i)*dt*.5;
+        if(arr[i*3+1]<0)arr[i*3+1]+=22;
+      }
+      pGeo.attributes.position.needsUpdate=true;
+      precip.position.set(pos.x,0,pos.z);
+    }
+  }else{
+    sc.background=new THREE.Color(rm.bg);
+  }
+
+  anim.forEach((p,i)=>{p.rotation.z=Math.sin(tAcc*2.2+i)*.022;});
+  updateAudio(dt);
+
+  near=null;
+  let best=9,label='';
+  const chk=(x,z,lbl,fn,rad)=>{
+    const d=Math.hypot(pos.x-x,pos.z-z);
+    if(d<(rad||2.6)&&d<best){best=d;near={fn};label=lbl;}
+  };
+
+  if(!pause && S.go){
+    if(rm){
+      rm.I.forEach(a=>chk(a[0],a[1],a[2](),()=>{
+        if(a[3]==='exit')exitRoom();
+        else showNode(a[3]);
+      },2.5));
+    }else{
+      DR.forEach(d=>chk(d.x,d.z,d.label(),()=>enterRoom(d.target),3.1));
+      INT.forEach(a=>chk(a[0],a[1],a[2](),()=>showNode(a[3]),2.6));
+    }
+  }
+
+  const tp=$('tip');
+  tp.style.display=label?'block':'none';
+  tp.textContent=label?`[E] ${label}`:'';
+}
+
+(function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);
+  last=now;
+  update(dt);
+  R.render(sc,cam);
+  requestAnimationFrame(loop);
+})(last);
+</script>
+</body>
+</html>
